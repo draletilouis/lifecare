@@ -53,13 +53,15 @@ ${people.join('\n')}
     .map(([q, a]) => `            <details class="faq__item">\n              <summary>${e(q)}${icon('chevron')}</summary>\n              <p>${e(a)}</p>\n            </details>`)
     .join('\n');
 
-  const relatedCards = related
+  const serviceCards = (items) => items
     .map((r) => `          <a href="${r.url}" class="dept-tile">
             <span class="dept-tile__name">${e(r.name)} ${icon('arrow')}</span>
             <span class="dept-tile__text">${e(r.card)}</span>
           </a>`)
     .join('\n');
 
+  const parent = all.find((item) => item.slug === d.parent);
+  const children = (d.children || []).map((slug) => all.find((item) => item.slug === slug));
   const sideNav = all
     .map((x) => `              <li><a href="${x.url}"${x.slug === d.slug ? ' aria-current="page"' : ''}>${e(x.name)}</a></li>`)
     .join('\n');
@@ -68,7 +70,8 @@ ${people.join('\n')}
     ? `
           <figure class="page-hero__media">${d.photo.stock ? `
             <!-- Placeholder photograph (stock). Replace with the hospital's own: see assets/photos/CREDITS.md -->` : ''}
-            <img src="/assets/photos/${d.photo.file}-1600.jpg" srcset="/assets/photos/${d.photo.file}-800.jpg 800w, /assets/photos/${d.photo.file}-1600.jpg 1600w" sizes="(max-width: 1024px) 100vw, 42vw" alt="${e(d.photo.alt)}" width="1600" height="1200" fetchpriority="high"${d.photo.position ? ` style="object-position: ${d.photo.position}"` : ''} />
+            <img src="/assets/photos/${d.photo.file}-1600.jpg" srcset="/assets/photos/${d.photo.file}-800.jpg 800w, /assets/photos/${d.photo.file}-1600.jpg 1600w" sizes="(max-width: 1024px) 100vw, 42vw" alt="${e(d.photo.alt)}" width="1600" height="${d.photo.generated ? 1067 : 1200}" fetchpriority="high"${d.photo.position ? ` style="object-position: ${d.photo.position}"` : ''} />
+${d.photo.generated ? '            <figcaption>AI-generated illustration</figcaption>' : ''}
           </figure>`
     : '';
 
@@ -82,8 +85,9 @@ ${people.join('\n')}
       '@type': 'BreadcrumbList',
       itemListElement: [
         { '@type': 'ListItem', position: 1, name: 'Home', item: `${site.url}/` },
-        { '@type': 'ListItem', position: 2, name: 'Departments', item: `${site.url}/departments/` },
-        { '@type': 'ListItem', position: 3, name: d.name, item: `${site.url}/departments/${d.slug}/` },
+        { '@type': 'ListItem', position: 2, name: 'Departments & Services', item: `${site.url}/departments/` },
+        ...(parent ? [{ '@type': 'ListItem', position: 3, name: parent.name, item: site.url + parent.url }] : []),
+        { '@type': 'ListItem', position: parent ? 4 : 3, name: d.name, item: `${site.url}/departments/${d.slug}/` },
       ],
     },
   };
@@ -124,7 +128,8 @@ ${JSON.stringify(schema, null, 2).replace(/^/gm, '    ')}
         <nav class="breadcrumb" aria-label="Breadcrumb">
           <ol>
             <li><a href="/">Home</a></li>
-            <li><a href="/departments/">Departments</a></li>
+            <li><a href="/departments/">Departments &amp; Services</a></li>
+${parent ? `            <li><a href="${parent.url}">${e(parent.name)}</a></li>` : ''}
             <li><span aria-current="page">${e(d.name)}</span></li>
           </ol>
         </nav>
@@ -171,6 +176,10 @@ ${bookable
 ${d.intro.map((p) => `            <p>${e(p)}</p>`).join('\n')}
           </div>
 
+${children.length ? `          <h2>Radiology services</h2>
+          <div class="tile-grid">
+${serviceCards(children)}
+          </div>` : ''}
           <h2 id="services">What we offer</h2>
           <ul class="service-list">
 ${services}
@@ -206,8 +215,8 @@ ${bookable
             <a href="tel:" data-fact-href="tel:${line}" class="btn btn--primary btn--block">${icon('phone')} ${d.callLine === 'emergency' ? 'Call the emergency line' : 'Call reception'}</a>`}
             <a href="https://wa.me/" data-fact-href="wa:phones.whatsapp" class="btn btn--whatsapp btn--block" target="_blank" rel="noopener noreferrer">${icon('whatsapp')} Message us on WhatsApp</a>
           </div>
-          <nav class="aside-card" aria-label="All departments">
-            <h2>All departments</h2>
+          <nav class="aside-card" aria-label="All departments &amp; services">
+            <h2>All departments &amp; services</h2>
             <ul class="side-nav">
 ${sideNav}
             </ul>
@@ -219,11 +228,11 @@ ${sideNav}
     <section class="section section--paper">
       <div class="container">
         <div class="section__head section__head--split">
-          <h2>Related departments</h2>
-          <a href="/departments/" class="text-link">All departments ${icon('arrow')}</a>
+          <h2>Related departments &amp; services</h2>
+          <a href="/departments/" class="text-link">All departments &amp; services ${icon('arrow')}</a>
         </div>
         <div class="tile-grid">
-${relatedCards}
+${serviceCards(related)}
         </div>
       </div>
     </section>

@@ -28,7 +28,7 @@ const FORM_ENDPOINT = '';
     const submitLabel = submit.innerHTML;
 
     /* Department and package pages link here with ?department=<slug> or ?package=<id>; choose them in the lists. */
-    ['department', 'package'].forEach((name) => {
+    ['department', 'package', 'topic'].forEach((name) => {
       const select = form.elements[name];
       if (!select || !params.get(name)) return;
       const option = select.querySelector(`option[value="${CSS.escape(params.get(name))}"]`);

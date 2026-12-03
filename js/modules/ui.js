@@ -71,3 +71,15 @@
   figures.forEach((el) => observer.observe(el));
 })();
 
+
+// Pages can stay on a static host beyond the final day of a hospital notice.
+(function expireNotices() {
+  const notices = document.querySelectorAll('[data-notice-expires]');
+  if (!notices.length) return;
+  const today = new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'Africa/Kampala', year: 'numeric', month: '2-digit', day: '2-digit',
+  }).format(new Date());
+  notices.forEach((notice) => { notice.hidden = notice.dataset.noticeExpires < today; });
+  const empty = document.querySelector('[data-notices-empty]');
+  if (empty) empty.hidden = Boolean(document.querySelector('[data-notice]:not([hidden])'));
+})();

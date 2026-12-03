@@ -8,6 +8,8 @@
    Placeholders use reserved values that can never reach a real person:
    phone numbers written with X, and the .example domain (RFC 2606). */
 
+const { CLINICS } = require('./clinics.js');
+
 module.exports = {
   name: 'Life Care Hospital',
   shortName: 'Life Care',
@@ -41,9 +43,7 @@ module.exports = {
   mapQuery: 'Life Care Hospital, Arua' /* the hospital's own Google listing, as in mapLink; a street search lands on the airport */,
   geo: null, // e.g. { lat: 3.0201, lng: 30.9110 } once the exact location is known
 
-  // Opening hours shown in the hours tables and in search results. Confirmed by the hospital on
-  // 28 October 2026: all services are open 24 hours, imaging every day and dental Monday to Saturday.
-  // Where the hospital gave no time, 24 hours is assumed. Specialist clinic days are in data/clinics.js.
+  // Routine clinic hours come from the same schedule used by the patient guide.
   hours: [
     { service: 'Accident & Emergency', time: 'Open 24 hours, every day', allDay: true },
     { service: 'Outpatient clinic', time: 'Open 24 hours, every day', allDay: true },
@@ -54,11 +54,13 @@ module.exports = {
     { service: 'Pharmacy', time: 'Open 24 hours, every day', allDay: true },
     { service: 'Ambulance', time: 'Available 24 hours, every day', allDay: true },
     { service: 'Imaging (ultrasound and X-ray)', time: 'Open 24 hours, every day', allDay: true },
-    { service: 'Dental clinic', time: 'Open 24 hours, Monday to Saturday' },
+    ...CLINICS.filter((clinic) => clinic.showInOpeningHours).map((clinic) => ({
+      service: clinic.clinic, time: clinic.days + ', ' + clinic.time,
+    })),
   ],
   hoursSummary: 'Open 24 hours, every day',
 
-  // Visiting hours, confirmed by the hospital on 29 October 2026. They apply to every ward.
+  // Visiting hours, confirmed by the hospital on 29 October 2026. See ward-specific exceptions below.
   visitingHours: [
     { period: 'Morning', time: '6:00 am – 8:00 am' },
     { period: 'Afternoon', time: '1:00 pm – 2:00 pm' },
@@ -70,7 +72,7 @@ module.exports = {
     { ward: 'General wards', times: '6:00 – 8:00 am, 1:00 – 2:00 pm and 5:00 – 8:00 pm', note: 'Two visitors at a bedside' },
     { ward: 'Maternity ward', times: '6:00 – 8:00 am, 1:00 – 2:00 pm and 5:00 – 8:00 pm', note: 'The partner and one other adult' },
     { ward: 'Children’s ward', times: '6:00 – 8:00 am, 1:00 – 2:00 pm and 5:00 – 8:00 pm', note: 'One parent or caregiver may stay overnight' },
-    { ward: 'Neonatal ICU', times: '6:00 – 8:00 am, 1:00 – 2:00 pm and 5:00 – 8:00 pm', note: 'Parents at any time. No other visitors, to protect babies from infection' },
+    { ward: 'Neonatal ICU', times: 'No visiting hours', note: 'Parents and caregivers can contact the neonatal team through reception for guidance.' },
   ],
 
   languages: 'English, Lugbara and Swahili',
@@ -122,12 +124,27 @@ module.exports = {
     { value: '28', label: 'Support staff' },
     { value: '24', suffix: ' hours', label: 'Open every day' },
   ],
-  // The two councils were confirmed by the hospital on 2 November 2026, which sent their logos; the
-  // registration numbers were not given. "logo" names a file in assets/licences/, shown in place of the
-  // shield icon.
+  // Council logos supplied by the hospital are stored in assets/licences/.
   accreditations: [
     { name: 'Licensed by the Uganda Medical and Dental Practitioners Council', detail: 'Private hospital licence', logo: 'umdpc.png' },
     { name: 'Registered with the Allied Health Professionals Council of Uganda', logo: 'ahpc.png' },
+    { name: 'Atomic Energy Council', logo: 'aec.png' },
+    { name: 'Our nurses are registered with the Uganda Nurses & Midwives Council', logo: 'unmc.png' },
+  ],
+
+  // Publish approved notices here. Dates use YYYY-MM-DD in Uganda local time.
+  // Set featured to show a homepage link. An optional expires date is the final day of display.
+  healthNotices: [
+    {
+      id: 'clinic-hours',
+      title: 'Updated clinic hours',
+      date: '2026-12-03',
+      source: 'Life Care Hospital',
+      text: 'Check the updated times for antenatal care, surgical consultations, ENT, dental and eye care before your visit.',
+      link: '/patients/#clinic-days',
+      linkText: 'See the clinic schedule',
+      featured: true,
+    },
   ],
 
   // A public-health notice shown at the top of every page while "on" is true, for example during an
@@ -149,13 +166,13 @@ module.exports = {
 
   PENDING: [
     'Placeholders for the internal preview: the stock photographs still on some pages (see assets/photos/CREDITS.md). Replace them and set sampleContent to false before launch',
-    'accreditations: the registration numbers for both councils, and whether the medical council licence is for a private hospital (shown as such)',
+    'accreditations: the medical and allied health council registration numbers, whether the medical council licence is for a private hospital (shown as such), and the scope of the Atomic Energy Council licence',
     'two of the three staff portraits in the 2025 profile ("Our team") have no names, so they are not used yet (the third is Wandera David, the Hospital Administrator)',
     'phones.referral: no referral line was given, so it shows reception',
     'careersEmail: no careers address was given, so it shows the main email',
     'insurers: check MTC, and whether UAP and UAP Uganda are one scheme (shown once). The 2025 profile’s logos confirm Britam and Cigna, but show "Case Medinsurance" (sent as Case Medcare), "Liberty" (sent as Liberty Blue) and Acacia Insurance, which is not in the list',
     'staff numbers: the history said about 57 staff, the figures say 56 professional and 28 support staff, the 2025 profile says over 42 health workers',
-    'data/doctors.js: add the specialists for paediatrics, general surgery, ENT, the in-house physician, dental, ophthalmology and orthopaedics; and titles (Mr, Ms, Sister) for the heads of departments',
+    'data/doctors.js: add the specialists for paediatrics, general surgery, ENT, dental, ophthalmology and orthopaedics; and titles (Mr, Ms, Sister) for the department in-charges',
     'languages',
     'interpreterLanguages',
     'payment',

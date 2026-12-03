@@ -1,8 +1,8 @@
-/* The hospital's leadership, specialists and heads of departments, shown in the "Find a doctor" directory at
+/* The hospital's leadership, specialists and department in-charges, shown in the "Find a doctor" directory at
    /doctors/ (grouped as below), on their department's page, on the About page ("leadership") and, for
    those marked "featured", on the homepage. Edit here, then run "npm run build".
 
-   Portraits of six heads of department were sent on 6 November 2026 (assets/doctors/).
+   Portraits of six department in-charges were sent on 6 November 2026 (assets/doctors/).
    Names and roles were sent by the hospital on 29 October 2026. Qualifications, languages, clinic days
    and biographies were not, so they are left out rather than guessed. Add them, and a consented
    photograph for each person, when the hospital supplies them.
@@ -54,22 +54,22 @@ const DOCTORS = [
 
   /* Specialist doctors: none named yet besides Dr Odar */
 
-  /* Heads of departments */
-  { name: 'Anthony Luluwa', group: 'head', role: 'Head of Laboratory', department: 'laboratory', featured: true },
-  { name: 'Robert Onyiyo', group: 'head', role: 'Head of Radiology', department: 'imaging' },
-  { name: 'Letasi Agnes', group: 'head', role: 'Head of Pharmacy', department: 'pharmacy' },
-  { name: 'Driwaru Favour', group: 'head', role: 'Head of Dental Services', department: 'dental' },
-  { name: 'Idrisi Noah', group: 'head', role: 'Head of Ambulance Services', department: 'ambulance' },
-  { name: 'Oroma Joyce', group: 'head', role: 'Head of the Neonatal ICU', department: 'neonatal-icu' },
-  { name: 'Nagudi Aisha', group: 'head', role: 'Head of Theatre', department: 'surgery' },
-  { name: 'Achikane Sarah', group: 'head', role: 'Head of Midwives', department: 'maternity', featured: true },
-  { name: 'Ajidiru Scovia', group: 'head', role: 'Head of Nursing', department: 'inpatient', featured: true },
+  /* Department in-charges */
+  { name: 'Anthony Luluwa', group: 'head', role: 'In-Charge – Laboratory', department: 'laboratory', featured: true },
+  { name: 'Robert Onyiyo', group: 'head', role: 'In-Charge – Radiology', department: 'imaging' },
+  { name: 'Letasi Agnes', group: 'head', role: 'In-Charge – Pharmacy', department: 'pharmacy' },
+  { name: 'Driwaru Favour', group: 'head', role: 'In-Charge – Dental Services', department: 'dental' },
+  { name: 'Idrisi Noah', group: 'head', role: 'In-Charge – Ambulance Services', department: 'ambulance' },
+  { name: 'Oroma Joyce', group: 'head', role: 'In-Charge – Neonatal ICU', department: 'neonatal-icu' },
+  { name: 'Nagudi Aisha', group: 'head', role: 'In-Charge – Theatre', department: 'surgery' },
+  { name: 'Achikane Sarah', group: 'head', role: 'In-Charge – Midwifery', department: 'maternity', featured: true },
+  { name: 'Ajidiru Scovia', group: 'head', role: 'In-Charge – Nursing', department: 'inpatient', featured: true },
   { name: 'Wandera David', group: 'head', role: 'Hospital Administrator' },
-  { name: 'Okecha Francis', group: 'head', role: 'Head of Claims and Procurement' },
+  { name: 'Okecha Francis', group: 'head', role: 'In-Charge – Claims and Procurement' },
 ];
 
 /* The medical officers the hospital sent on 29 October 2026 are not listed on the site, which shows only
-   the specialists and heads of departments: Dr Adebo Andrew, Dr Enos, Dr Munakenya Newton,
+   the specialists and department in-charges: Dr Adebo Andrew, Dr Enos, Dr Munakenya Newton,
    Dr Justine Ovungoru, Dr Anite Phiona, Dr Owacwun Lawrence and Dr Achiro Winnie. */
 
 module.exports = { DOCTORS };

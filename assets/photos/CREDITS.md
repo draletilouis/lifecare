@@ -8,14 +8,18 @@ saturation and sharpening), with nothing added or removed inside the frame.
 
 | File | Used for | Shows |
 | --- | --- | --- |
-| hospital-exterior | Homepage hero, About, Ambulance Services | The hospital building with the ambulance outside (cropped to leave out a parked truck and the boundary fence) |
-| waiting-area | About gallery, Outpatient Clinic | The waiting area |
+| hospital-exterior | Homepage hero, About | The hospital building with the ambulance outside (cropped to leave out a parked truck and the boundary fence) |
+| waiting-area | About gallery | The waiting area |
 | corridor | About gallery | A covered walkway (only an 800 px file: the original is 446 px wide) |
-| x-ray-room | About gallery, Orthopaedics | The X-ray room |
-| neonatal-unit | Neonatal ICU, About gallery | Incubator and warmer in the Neonatal ICU |
-| ultrasound-room | Ultrasound & X-ray | The ultrasound scanner and couch |
-| operating-theatre | General Surgery, homepage services | The operating theatre |
-| laboratory | Laboratory, homepage services | The laboratory bench (cropped to leave out a staff member) |
+| x-ray-room | About gallery | The X-ray room |
+| neonatal-unit | About gallery | Incubator and warmer in the Neonatal ICU |
+| ultrasound-room | Radiology | The ultrasound scanner and couch |
+| operating-theatre | Hospital archive | The operating theatre |
+| laboratory | Hospital archive | The laboratory bench (cropped to leave out a staff member) |
+
+## AI-generated service illustrations
+
+The `service-*` images were created with OpenAI ImageGen for the service pages. Each has an 800 px and a 1600 px JPEG. The ambulance illustration uses the hospital’s supplied vehicle photo as a reference. The consultation, antenatal, neonatal, surgical, gynaecology, orthopaedic, laboratory and X-ray scenes depict the corresponding services.
 
 ## Placeholder photographs
 
@@ -39,9 +43,9 @@ clinics.
 | nurse-green-scrubs | Not currently used | Lisa Marie Theck | https://unsplash.com/photos/a-woman-in-green-scrubs-with-a-stethoscope-O8ekTIhHBRY |
 | midwife-ward | Not currently used (looks rural) | Iwaria Inc. | https://unsplash.com/photos/a-woman-holding-a-baby-in-a-hospital-bed-q7PY6bXbmzk |
 | nurse-ward | Not currently used (looks rural) | Iwaria Inc. | https://unsplash.com/photos/a-woman-in-a-pink-shirt-and-a-woman-in-a-green-and-yellow-dress-e_4u1tobpbg |
-| doctor-portrait | Gynaecology, travelling patients | Ato Aikins | https://unsplash.com/photos/a-woman-wearing-a-white-coat-and-a-stethoscope-TPT4pevJEmQ |
+| doctor-portrait | Travelling patients | Ato Aikins | https://unsplash.com/photos/a-woman-wearing-a-white-coat-and-a-stethoscope-TPT4pevJEmQ |
 | clinic-child | Not currently used (has the photographer's name stamped in a corner) | Francisco Venâncio | https://unsplash.com/photos/doctor-sitting-at-the-table-in-front-of-girl-M4Xloxsg0Gw |
-| blood-pressure | Internal medicine | Nappy | https://unsplash.com/photos/a-doctor-checking-a-patients-blood-pressure-dcBO4nt4MRE |
+| blood-pressure | Health check packages | Nappy | https://unsplash.com/photos/a-doctor-checking-a-patients-blood-pressure-dcBO4nt4MRE |
 | consultation | Not currently used | Ninthgrid | https://unsplash.com/photos/two-men-sitting-at-a-desk-talking-to-each-other-BsboLMESZg8 |
 | mother-newborn | Not currently used | Richard Nyoni | https://unsplash.com/photos/a-mother-holds-her-baby-gently-and-tenderly-sgjI2jzC1wg |
 | dentist-child | Not currently used | Hush Naidoo Jade Photography | https://unsplash.com/photos/dentist-holding-syringe-into-boys-mouth-9ROuHJ25XVc |
@@ -55,4 +59,4 @@ clinics.
 | vaccine-nurse | Immunisation | Arthur Uzoagba (Pexels) | https://www.pexels.com/photo/healthcare-professional-preparing-vaccine-in-clinic-33330198/ |
 | nurses-team | Patient guide | Joseph Oti Nyametease (Pexels) | https://www.pexels.com/photo/two-female-nurses-smiling-in-hospital-setting-29941468/ |
 | paediatric-nurse | Children's clinic, homepage | Speak Media Uganda (Pexels) | https://www.pexels.com/photo/nurse-caring-for-newborn-in-hospital-nursery-34185226/ |
-| antenatal-scan | Antenatal Care | Joseph Oti Nyametease (Pexels) | https://www.pexels.com/photo/healthcare-professionals-conducting-an-ultrasound-29941469/ |
+| antenatal-scan | Ultrasound | Joseph Oti Nyametease (Pexels) | https://www.pexels.com/photo/healthcare-professionals-conducting-an-ultrasound-29941469/ |

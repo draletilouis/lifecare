@@ -101,7 +101,7 @@ const departmentPages = DEPARTMENTS.filter((d) => !d.href);
 const deptUrl = (d) => d.href || `/departments/${d.slug}/`;
 
 // Departments shown with a photograph in the homepage services band, in this order.
-const HOME_SERVICES = ['maternity', 'paediatrics', 'surgery', 'obstetrics-gynaecology', 'physician', 'laboratory'];
+const HOME_SERVICES = ['maternity', 'paediatrics', 'surgery', 'obstetrics-gynaecology', 'outpatient', 'laboratory'];
 
 // Pages with "render" are generated from data/; the others are written by hand.
 const PAGES = [
@@ -133,7 +133,7 @@ const findDepartment = (slug, from) => {
 function teamTitle(team) {
   const heads = team.filter((doc) => doc.group === 'head').length;
   if (!heads) return team.length === 1 ? 'Our doctor' : 'Doctors in this department';
-  if (heads === team.length) return heads === 1 ? 'Head of department' : 'Heads of department';
+  if (heads === team.length) return heads === 1 ? 'Department in-charge' : 'Department team';
   return 'Our team';
 }
 
@@ -165,6 +165,7 @@ function statValue(s) {
 // data/clinics.js, otherwise 24 hours (the hospital's rule where no time is given).
 // Returns { label, time, note }.
 function whenOpen(d) {
+  if (d.availability) return { label: 'Availability', time: d.availability };
   const hours = d.hours ? hoursRow(d.hours) : null;
   if (hours) return { label: 'Hours', time: hours.time, note: hours.note };
   const clinics = CLINICS.filter((c) => c.department === d.slug);
@@ -287,7 +288,29 @@ const departmentOptions = (keep) => [
 
 const hoursRow = (service) => site.hours.find((h) => h.service === service);
 
+const noticeDate = new Intl.DateTimeFormat('en-CA', {
+  timeZone: 'Africa/Kampala', year: 'numeric', month: '2-digit', day: '2-digit',
+}).format(new Date());
+const notices = site.healthNotices.filter((n) => n.date <= noticeDate && (!n.expires || n.expires >= noticeDate))
+  .sort((a, b) => b.date.localeCompare(a.date));
+const expiryAttr = (n) => n.expires ? ` data-notice-expires="${escapeHtml(n.expires)}"` : '';
+
 const BLOCKS = {
+  'health-notices': () => [
+    ...notices.map((n) => {
+      const date = new Intl.DateTimeFormat('en-GB', { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(n.date + 'T00:00:00Z'));
+      return `<article class="block" id="${escapeHtml(n.id)}" data-notice${expiryAttr(n)}>
+        <h3>${escapeHtml(n.title)}</h3>
+        <p><time datetime="${escapeHtml(n.date)}">${date}</time> · ${escapeHtml(n.source)}</p>
+        <p>${escapeHtml(n.text)}</p>
+        ${n.link ? `<a class="text-link" href="${escapeHtml(n.link)}">${escapeHtml(n.linkText)}</a>` : ''}
+      </article>`;
+    }),
+    `<p data-notices-empty${notices.length ? ' hidden' : ''}>There are no current hospital notices.</p>`,
+  ],
+  'featured-notice': () => notices.filter((n) => n.featured).map((n) =>
+    `<p${expiryAttr(n)}><a class="text-link" href="/health/#${escapeHtml(n.id)}">Health notice · ${escapeHtml(n.title)}</a></p>`),
+
   'nav-departments': () =>
     byCategory().map((c) => [
       '<div class="mega__col">',
@@ -339,7 +362,7 @@ const BLOCKS = {
       '  <div class="directory__grid">',
       ...c.items.map((d) => {
         const open = whenOpen(d);
-        const when = d.slug === 'emergency' ? 'Open 24 hours, every day' : open.label === 'Clinic days' ? `Clinic days: ${open.time}` : open.time;
+        const when = d.slug === 'emergency' ? 'Open 24 hours, every day' : open.label === 'Clinic days' ? `Clinic days: ${open.time}${open.note ? ', ' + open.note : ''}` : open.time;
         const keywords = [d.name, d.keywords, d.card, d.summary, ...(d.services || []).flat()].filter(Boolean).join(' ').toLowerCase();
         return [
           `    <a href="${deptUrl(d)}" class="dept-card${d.slug === 'emergency' ? ' dept-card--urgent' : ''}" data-search="${escapeHtml(keywords)}">`,
@@ -357,7 +380,7 @@ const BLOCKS = {
       '</section>',
     ]).flat(),
 
-  'department-options': () => departmentOptions(() => true),
+  'department-options': () => departmentOptions((d) => d.acceptsReferrals !== false),
 
   // The appointment form leaves out the services nobody books in advance (bookable: false).
   'appointment-departments': () => departmentOptions((d) => d.bookable !== false),
@@ -506,11 +529,12 @@ const BLOCKS = {
       '  <div class="container">',
       '    <div class="section__head section__head--split">',
       '      <h2 id="doctors-title">Our team</h2>',
-      `      <a href="/doctors/" class="text-link">Specialists and heads of departments ${icon('arrow')}</a>`,
+      `      <a href="/doctors/" class="text-link">Meet the team ${icon('arrow')}</a>`,
       '    </div>',
       '    <div class="people">',
       ...featured.map((doc) => personCard(doc)),
       '    </div>',
+      '    <p class="partners__links"><a class="text-link" href="/contact/#reception">Client Relations Officer / Receptionist</a></p>',
       '  </div>',
       '</section>',
     ];
@@ -557,6 +581,7 @@ const BLOCKS = {
           '    <p class="partners__links">',
           `      <a href="/patients/#paying" class="text-link">Payment and insurance details ${icon('arrow')}</a>`,
           `      <a href="/packages/" class="text-link">Health check packages ${icon('arrow')}</a>`,
+          `      <a href="/contact/#sme" class="text-link">SME enquiries ${icon('arrow')}</a>`,
           '    </p>',
           '  </div>',
           '</section>',
@@ -699,9 +724,16 @@ function setAddresses(text, page) {
 }
 
 const ASSET_REF = /(\s(?:href|src)=")(\/(?:css|js)\/[^"?#]+\.(?:css|js))(?:\?v=[\w-]*)?(")/g;
+// Match both src and srcset candidates so each size has its own cache key.
+const SERVICE_PHOTO_REF = /(\/assets\/photos\/service-[\w-]+\.jpg)(?:\?v=[\w-]*)?(?=["\s,])/g;
 
 function stampAssets(text, file) {
-  return text.replace(ASSET_REF, (all, before, ref, quote) => {
+  return text.replace(SERVICE_PHOTO_REF, (all, ref) => {
+    const absolute = path.join(root, ref.slice(1));
+    if (!fs.existsSync(absolute)) throw new BuildError(`${file}: ${ref} does not exist.`);
+    const hash = crypto.createHash('sha1').update(fs.readFileSync(absolute)).digest('hex').slice(0, 8);
+    return `${ref}?v=${hash}`;
+  }).replace(ASSET_REF, (all, before, ref, quote) => {
     const absolute = path.join(root, ref.slice(1));
     if (!fs.existsSync(absolute)) throw new BuildError(`${file}: ${ref} does not exist.`);
     const contents = fs.readFileSync(absolute, 'utf8').replace(/\r\n/g, '\n');

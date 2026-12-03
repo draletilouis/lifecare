@@ -1611,6 +1611,12 @@ h3 {
   border-radius: var(--radius);
 }
 
+.page-hero__media figcaption {
+  padding: 0.3rem 0.65rem;
+  color: var(--muted);
+  font-size: var(--fs-xs);
+}
+
 .page-hero__media img {
   width: 100%;
   aspect-ratio: 5 / 4;

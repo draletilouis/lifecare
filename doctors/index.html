@@ -23,7 +23,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Parkinsans:wght@500;600;700;800&family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/css/site.css?v=dc6a31c1" />
+  <link rel="stylesheet" href="/css/site.css?v=ea977381" />
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png" />
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
@@ -114,7 +114,7 @@
       <nav class="nav__primary" aria-label="Primary">
         <ul class="nav__menu">
           <li class="has-dropdown">
-            <a href="/departments/" class="nav__link is-active" data-section="/departments/" aria-expanded="false" aria-haspopup="true">Departments <svg class="icon" aria-hidden="true"><use href="#i-chevron" /></svg></a>
+            <a href="/departments/" class="nav__link is-active" data-section="/departments/" aria-expanded="false" aria-haspopup="true">Departments &amp; Services <svg class="icon" aria-hidden="true"><use href="#i-chevron" /></svg></a>
             <div class="dropdown mega">
               <div class="mega__grid">
                 <!-- build:nav-departments -->
@@ -137,7 +137,7 @@
                     <a href="/departments/surgery/" class="mega__link"><svg class="icon" aria-hidden="true"><use href="#i-scalpel" /></svg><span>General Surgery</span></a>
                     <a href="/departments/obstetrics-gynaecology/" class="mega__link"><svg class="icon" aria-hidden="true"><use href="#i-venus" /></svg><span>Obstetrics &amp; Gynaecology</span></a>
                     <a href="/departments/ent/" class="mega__link"><svg class="icon" aria-hidden="true"><use href="#i-ear" /></svg><span>ENT (Ear, Nose &amp; Throat)</span></a>
-                    <a href="/departments/physician/" class="mega__link"><svg class="icon" aria-hidden="true"><use href="#i-heart-pulse" /></svg><span>In-house Physician</span></a>
+                    <a href="/departments/physician/" class="mega__link"><svg class="icon" aria-hidden="true"><use href="#i-heart-pulse" /></svg><span>Physician enquiries</span></a>
                     <a href="/departments/dental/" class="mega__link"><svg class="icon" aria-hidden="true"><use href="#i-tooth" /></svg><span>Dental Services</span></a>
                     <a href="/departments/ophthalmology/" class="mega__link"><svg class="icon" aria-hidden="true"><use href="#i-eye" /></svg><span>Ophthalmology (Eye Care)</span></a>
                     <a href="/departments/orthopaedics/" class="mega__link"><svg class="icon" aria-hidden="true"><use href="#i-bone" /></svg><span>Orthopaedics</span></a>
@@ -145,7 +145,9 @@
                   <div class="mega__col">
                     <p class="mega__heading">Tests and medicines</p>
                     <a href="/departments/laboratory/" class="mega__link"><svg class="icon" aria-hidden="true"><use href="#i-microscope" /></svg><span>Laboratory</span></a>
-                    <a href="/departments/imaging/" class="mega__link"><svg class="icon" aria-hidden="true"><use href="#i-scan" /></svg><span>Ultrasound &amp; X-ray</span></a>
+                    <a href="/departments/imaging/" class="mega__link"><svg class="icon" aria-hidden="true"><use href="#i-scan" /></svg><span>Radiology</span></a>
+                    <a href="/departments/ultrasound/" class="mega__link"><svg class="icon" aria-hidden="true"><use href="#i-scan" /></svg><span>Ultrasound</span></a>
+                    <a href="/departments/x-ray/" class="mega__link"><svg class="icon" aria-hidden="true"><use href="#i-scan" /></svg><span>X-ray</span></a>
                     <a href="/departments/pharmacy/" class="mega__link"><svg class="icon" aria-hidden="true"><use href="#i-pill" /></svg><span>Pharmacy</span></a>
                   </div>
                   <div class="mega__col">
@@ -174,6 +176,8 @@
               <a href="/patients/international/" class="dropdown__item">Coming from South Sudan, DR Congo or abroad</a>
               <a href="/packages/" class="dropdown__item">Health check packages</a>
               <a href="/health/" class="dropdown__item">Health information</a>
+              <a href="/health/#notices" class="dropdown__item">Health notices</a>
+              <a href="/contact/#sme" class="dropdown__item">SME enquiries</a>
             </div>
           </li>
           <li><a href="/emergency/" class="nav__link nav__link--urgent" data-section="/emergency/">Emergency</a></li>
@@ -198,7 +202,7 @@
       <a href="tel:+256772487959" data-fact-href="tel:phones.emergency" class="nav__mobile-urgent"><span class="pulse" aria-hidden="true"></span> Emergency, 24 hours: <span data-fact="phones.emergency">+256 772 487959</span></a>
       <a href="/">Home</a>
       <details>
-        <summary>Departments <svg class="icon" aria-hidden="true"><use href="#i-chevron" /></svg></summary>
+        <summary>Departments &amp; Services <svg class="icon" aria-hidden="true"><use href="#i-chevron" /></svg></summary>
         <div>
           <!-- build:mobile-departments -->
             <a href="/emergency/">Accident &amp; Emergency</a>
@@ -212,19 +216,21 @@
             <a href="/departments/surgery/">General Surgery</a>
             <a href="/departments/obstetrics-gynaecology/">Obstetrics &amp; Gynaecology</a>
             <a href="/departments/ent/">ENT (Ear, Nose &amp; Throat)</a>
-            <a href="/departments/physician/">In-house Physician</a>
+            <a href="/departments/physician/">Physician enquiries</a>
             <a href="/departments/dental/">Dental Services</a>
             <a href="/departments/ophthalmology/">Ophthalmology (Eye Care)</a>
             <a href="/departments/orthopaedics/">Orthopaedics</a>
             <a href="/departments/laboratory/">Laboratory</a>
-            <a href="/departments/imaging/">Ultrasound &amp; X-ray</a>
+            <a href="/departments/imaging/">Radiology</a>
+            <a href="/departments/ultrasound/">Ultrasound</a>
+            <a href="/departments/x-ray/">X-ray</a>
             <a href="/departments/pharmacy/">Pharmacy</a>
             <a href="/departments/ambulance/">Ambulance Services</a>
           <!-- /build:mobile-departments -->
           <!-- build:doctors-link -->
             <a aria-current="page" href="/doctors/">Find a doctor</a>
           <!-- /build:doctors-link -->
-          <a href="/departments/"><strong>All departments</strong></a>
+          <a href="/departments/"><strong>Departments &amp; Services</strong></a>
         </div>
       </details>
       <details>
@@ -240,6 +246,8 @@
           <a href="/patients/international/">Coming from South Sudan, DR Congo or abroad</a>
           <a href="/packages/">Health check packages</a>
           <a href="/health/">Health information</a>
+          <a href="/health/#notices">Health notices</a>
+          <a href="/contact/#sme">SME enquiries</a>
         </div>
       </details>
       <a href="/emergency/">Emergency</a>
@@ -264,7 +272,7 @@
           </ol>
         </nav>
         <h1>Find a doctor</h1>
-        <p class="lead">Our Managing Director and heads of departments. Search by name, role or department.</p>
+        <p class="lead">Our Managing Director and the staff in charge of our departments. Search by name, role or department.</p>
       </div>
     </section>
 
@@ -301,86 +309,86 @@
       </section>
 
       <section class="directory__group" aria-labelledby="doc-head">
-        <h2 class="directory__heading" id="doc-head">Heads of departments</h2>
+        <h2 class="directory__heading" id="doc-head">Department in-charges and administration</h2>
         <div class="doctor-grid">
-          <article class="doctor-card" id="anthony-luluwa" data-search="anthony luluwa head of laboratory laboratory lab test blood urine stool malaria hiv typhoid sugar results electrolytes liver kidney h pylori hepatitis">
+          <article class="doctor-card" id="anthony-luluwa" data-search="anthony luluwa in-charge – laboratory laboratory lab test blood urine stool malaria hiv typhoid sugar results electrolytes liver kidney h pylori hepatitis">
             <div class="doctor-card__photo"><span class="initials" aria-hidden="true">AL</span></div>
             <div class="doctor-card__body">
               <h3 class="doctor-card__name">Anthony Luluwa</h3>
 
-              <p class="doctor-card__role">Head of Laboratory · <a href="/departments/laboratory/">Laboratory</a></p>
+              <p class="doctor-card__role">In-Charge – Laboratory · <a href="/departments/laboratory/">Laboratory</a></p>
               
             </div>
           </article>
-          <article class="doctor-card" id="robert-onyiyo" data-search="robert onyiyo head of radiology ultrasound &amp; x-ray scan ultrasound x-ray xray radiology pregnancy scan imaging ecg echo echocardiography heart doppler hsg transvaginal">
+          <article class="doctor-card" id="robert-onyiyo" data-search="robert onyiyo in-charge – radiology radiology scan ultrasound x-ray xray radiology pregnancy scan imaging ecg echo echocardiography heart doppler hsg transvaginal">
             <div class="doctor-card__photo"><span class="initials" aria-hidden="true">RO</span></div>
             <div class="doctor-card__body">
               <h3 class="doctor-card__name">Robert Onyiyo</h3>
 
-              <p class="doctor-card__role">Head of Radiology · <a href="/departments/imaging/">Ultrasound &amp; X-ray</a></p>
+              <p class="doctor-card__role">In-Charge – Radiology · <a href="/departments/imaging/">Radiology</a></p>
               
             </div>
           </article>
-          <article class="doctor-card" id="letasi-agnes" data-search="letasi agnes head of pharmacy pharmacy medicine drugs prescription chemist tablets">
+          <article class="doctor-card" id="letasi-agnes" data-search="letasi agnes in-charge – pharmacy pharmacy medicine drugs prescription chemist tablets">
             <div class="doctor-card__photo"><img src="/assets/doctors/letasi-agnes.jpg" alt="" width="800" height="800" loading="lazy" /></div>
             <div class="doctor-card__body">
               <h3 class="doctor-card__name">Letasi Agnes</h3>
 
-              <p class="doctor-card__role">Head of Pharmacy · <a href="/departments/pharmacy/">Pharmacy</a></p>
+              <p class="doctor-card__role">In-Charge – Pharmacy · <a href="/departments/pharmacy/">Pharmacy</a></p>
               
             </div>
           </article>
-          <article class="doctor-card" id="driwaru-favour" data-search="driwaru favour head of dental services dental services dentist dental teeth tooth toothache gum filling extraction">
+          <article class="doctor-card" id="driwaru-favour" data-search="driwaru favour in-charge – dental services dental services dentist dental teeth tooth toothache gum filling extraction">
             <div class="doctor-card__photo"><span class="initials" aria-hidden="true">DF</span></div>
             <div class="doctor-card__body">
               <h3 class="doctor-card__name">Driwaru Favour</h3>
 
-              <p class="doctor-card__role">Head of Dental Services · <a href="/departments/dental/">Dental Services</a></p>
+              <p class="doctor-card__role">In-Charge – Dental Services · <a href="/departments/dental/">Dental Services</a></p>
               
             </div>
           </article>
-          <article class="doctor-card" id="idrisi-noah" data-search="idrisi noah head of ambulance services ambulance services ambulance transport transfer emergency pick-up road accident referral">
+          <article class="doctor-card" id="idrisi-noah" data-search="idrisi noah in-charge – ambulance services ambulance services ambulance transport transfer emergency pick-up road accident referral">
             <div class="doctor-card__photo"><img src="/assets/doctors/idrisi-noah.jpg" alt="" width="800" height="800" loading="lazy" /></div>
             <div class="doctor-card__body">
               <h3 class="doctor-card__name">Idrisi Noah</h3>
 
-              <p class="doctor-card__role">Head of Ambulance Services · <a href="/departments/ambulance/">Ambulance Services</a></p>
+              <p class="doctor-card__role">In-Charge – Ambulance Services · <a href="/departments/ambulance/">Ambulance Services</a></p>
               
             </div>
           </article>
-          <article class="doctor-card" id="oroma-joyce" data-search="oroma joyce head of the neonatal icu neonatal icu neonatal nicu newborn premature preterm baby special care jaundice incubator">
+          <article class="doctor-card" id="oroma-joyce" data-search="oroma joyce in-charge – neonatal icu neonatal icu neonatal nicu newborn premature preterm baby special care jaundice incubator">
             <div class="doctor-card__photo"><img src="/assets/doctors/oroma-joyce.jpg" alt="" width="800" height="800" loading="lazy" /></div>
             <div class="doctor-card__body">
               <h3 class="doctor-card__name">Oroma Joyce</h3>
 
-              <p class="doctor-card__role">Head of the Neonatal ICU · <a href="/departments/neonatal-icu/">Neonatal ICU</a></p>
+              <p class="doctor-card__role">In-Charge – Neonatal ICU · <a href="/departments/neonatal-icu/">Neonatal ICU</a></p>
               
             </div>
           </article>
-          <article class="doctor-card" id="nagudi-aisha" data-search="nagudi aisha head of theatre general surgery surgeon general surgery operation theatre hernia appendix circumcision lump wound urology prostate bladder gynaecological">
+          <article class="doctor-card" id="nagudi-aisha" data-search="nagudi aisha in-charge – theatre general surgery surgeon general surgery operation theatre hernia appendix circumcision lump wound urology prostate bladder gynaecological">
             <div class="doctor-card__photo"><span class="initials" aria-hidden="true">NA</span></div>
             <div class="doctor-card__body">
               <h3 class="doctor-card__name">Nagudi Aisha</h3>
 
-              <p class="doctor-card__role">Head of Theatre · <a href="/departments/surgery/">General Surgery</a></p>
+              <p class="doctor-card__role">In-Charge – Theatre · <a href="/departments/surgery/">General Surgery</a></p>
               
             </div>
           </article>
-          <article class="doctor-card" id="achikane-sarah" data-search="achikane sarah head of midwives maternity pregnancy pregnant delivery birth labour mother baby midwife caesarean c-section postnatal">
+          <article class="doctor-card" id="achikane-sarah" data-search="achikane sarah in-charge – midwifery maternity pregnancy pregnant delivery birth labour mother baby midwife caesarean c-section postnatal">
             <div class="doctor-card__photo"><img src="/assets/doctors/achikane-sarah.jpg" alt="" width="800" height="800" loading="lazy" /></div>
             <div class="doctor-card__body">
               <h3 class="doctor-card__name">Achikane Sarah</h3>
 
-              <p class="doctor-card__role">Head of Midwives · <a href="/departments/maternity/">Maternity</a></p>
+              <p class="doctor-card__role">In-Charge – Midwifery · <a href="/departments/maternity/">Maternity</a></p>
               
             </div>
           </article>
-          <article class="doctor-card" id="ajidiru-scovia" data-search="ajidiru scovia head of nursing inpatient wards admission ward stay visiting attendant nursing">
+          <article class="doctor-card" id="ajidiru-scovia" data-search="ajidiru scovia in-charge – nursing inpatient wards admission ward stay visiting attendant nursing">
             <div class="doctor-card__photo"><img src="/assets/doctors/ajidiru-scovia.jpg" alt="" width="800" height="800" loading="lazy" /></div>
             <div class="doctor-card__body">
               <h3 class="doctor-card__name">Ajidiru Scovia</h3>
 
-              <p class="doctor-card__role">Head of Nursing · <a href="/departments/inpatient/">Inpatient Wards</a></p>
+              <p class="doctor-card__role">In-Charge – Nursing · <a href="/departments/inpatient/">Inpatient Wards</a></p>
               
             </div>
           </article>
@@ -393,12 +401,12 @@
               
             </div>
           </article>
-          <article class="doctor-card" id="okecha-francis" data-search="okecha francis head of claims and procurement">
+          <article class="doctor-card" id="okecha-francis" data-search="okecha francis in-charge – claims and procurement">
             <div class="doctor-card__photo"><img src="/assets/doctors/okecha-francis.jpg" alt="" width="800" height="800" loading="lazy" /></div>
             <div class="doctor-card__body">
               <h3 class="doctor-card__name">Okecha Francis</h3>
 
-              <p class="doctor-card__role">Head of Claims and Procurement</p>
+              <p class="doctor-card__role">In-Charge – Claims and Procurement</p>
               
             </div>
           </article>
@@ -422,7 +430,7 @@
           <address><span data-fact="address.street">Plot 2, Abram Riji Road, Congoloya Cell, Nsambia, Central Division</span><br /><span data-fact="address.city">Arua City</span>, <span data-fact="address.region">West Nile</span>, <span data-fact="address.country">Uganda</span></address>
         </div>
         <div class="footer__col">
-          <strong>Departments</strong>
+          <strong>Departments &amp; Services</strong>
           <div class="footer__links">
           <!-- build:footer-departments -->
             <a href="/emergency/">Accident &amp; Emergency</a>
@@ -436,12 +444,14 @@
             <a href="/departments/surgery/">General Surgery</a>
             <a href="/departments/obstetrics-gynaecology/">Obstetrics &amp; Gynaecology</a>
             <a href="/departments/ent/">ENT (Ear, Nose &amp; Throat)</a>
-            <a href="/departments/physician/">In-house Physician</a>
+            <a href="/departments/physician/">Physician enquiries</a>
             <a href="/departments/dental/">Dental Services</a>
             <a href="/departments/ophthalmology/">Ophthalmology (Eye Care)</a>
             <a href="/departments/orthopaedics/">Orthopaedics</a>
             <a href="/departments/laboratory/">Laboratory</a>
-            <a href="/departments/imaging/">Ultrasound &amp; X-ray</a>
+            <a href="/departments/imaging/">Radiology</a>
+            <a href="/departments/ultrasound/">Ultrasound</a>
+            <a href="/departments/x-ray/">X-ray</a>
             <a href="/departments/pharmacy/">Pharmacy</a>
             <a href="/departments/ambulance/">Ambulance Services</a>
           <!-- /build:footer-departments -->
@@ -459,6 +469,8 @@
           <a href="/patients/international/">Coming from abroad</a>
           <a href="/packages/">Health check packages</a>
           <a href="/health/">Health information</a>
+          <a href="/health/#notices">Health notices</a>
+          <a href="/contact/#sme">SME enquiries</a>
         </div>
         <div class="footer__col">
           <strong>Hospital</strong>
@@ -497,6 +509,8 @@
         <ul class="footer__marks" aria-label="Licences and accreditations">
           <li><img class="licence-logo" src="/assets/licences/umdpc.png" alt="" width="48" height="48" loading="lazy" /><span><strong>Licensed by the Uganda Medical and Dental Practitioners Council</strong><small>Private hospital licence</small></span></li>
           <li><img class="licence-logo" src="/assets/licences/ahpc.png" alt="" width="48" height="48" loading="lazy" /><span><strong>Registered with the Allied Health Professionals Council of Uganda</strong></span></li>
+          <li><img class="licence-logo" src="/assets/licences/aec.png" alt="" width="48" height="48" loading="lazy" /><span><strong>Atomic Energy Council</strong></span></li>
+          <li><img class="licence-logo" src="/assets/licences/unmc.png" alt="" width="48" height="48" loading="lazy" /><span><strong>Our nurses are registered with the Uganda Nurses &amp; Midwives Council</strong></span></li>
         </ul>
       <!-- /build:footer-accreditations -->
       <div class="footer__bottom">
@@ -521,7 +535,7 @@
   </a>
   <button class="back-to-top" id="backToTop" type="button" aria-label="Back to top"><svg class="icon" aria-hidden="true"><use href="#i-up" /></svg></button>
   <script src="/js/modules/nav.js?v=8fe5545f" defer></script>
-  <script src="/js/modules/ui.js?v=ff6b5fad" defer></script>
+  <script src="/js/modules/ui.js?v=7f3a2f97" defer></script>
   <script src="/js/modules/checklist.js?v=6b28cb31" defer></script>
   <!-- /shell:footer -->
   <script src="/js/modules/directory.js?v=42b8235a" defer></script>

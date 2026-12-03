@@ -108,7 +108,7 @@
           },
           {
             "@type": "MedicalClinic",
-            "name": "In-house Physician",
+            "name": "Physician enquiries",
             "url": "https://lifecarehospital.co.ug/departments/physician/"
           },
           {
@@ -133,8 +133,18 @@
           },
           {
             "@type": "MedicalClinic",
-            "name": "Ultrasound & X-ray",
+            "name": "Radiology",
             "url": "https://lifecarehospital.co.ug/departments/imaging/"
+          },
+          {
+            "@type": "MedicalClinic",
+            "name": "Ultrasound",
+            "url": "https://lifecarehospital.co.ug/departments/ultrasound/"
+          },
+          {
+            "@type": "MedicalClinic",
+            "name": "X-ray",
+            "url": "https://lifecarehospital.co.ug/departments/x-ray/"
           },
           {
             "@type": "MedicalClinic",
@@ -161,7 +171,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Parkinsans:wght@500;600;700;800&family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/css/site.css?v=dc6a31c1" />
+  <link rel="stylesheet" href="/css/site.css?v=ea977381" />
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png" />
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
@@ -252,7 +262,7 @@
       <nav class="nav__primary" aria-label="Primary">
         <ul class="nav__menu">
           <li class="has-dropdown">
-            <a href="/departments/" class="nav__link" data-section="/departments/" aria-expanded="false" aria-haspopup="true">Departments <svg class="icon" aria-hidden="true"><use href="#i-chevron" /></svg></a>
+            <a href="/departments/" class="nav__link" data-section="/departments/" aria-expanded="false" aria-haspopup="true">Departments &amp; Services <svg class="icon" aria-hidden="true"><use href="#i-chevron" /></svg></a>
             <div class="dropdown mega">
               <div class="mega__grid">
                 <!-- build:nav-departments -->
@@ -275,7 +285,7 @@
                     <a href="/departments/surgery/" class="mega__link"><svg class="icon" aria-hidden="true"><use href="#i-scalpel" /></svg><span>General Surgery</span></a>
                     <a href="/departments/obstetrics-gynaecology/" class="mega__link"><svg class="icon" aria-hidden="true"><use href="#i-venus" /></svg><span>Obstetrics &amp; Gynaecology</span></a>
                     <a href="/departments/ent/" class="mega__link"><svg class="icon" aria-hidden="true"><use href="#i-ear" /></svg><span>ENT (Ear, Nose &amp; Throat)</span></a>
-                    <a href="/departments/physician/" class="mega__link"><svg class="icon" aria-hidden="true"><use href="#i-heart-pulse" /></svg><span>In-house Physician</span></a>
+                    <a href="/departments/physician/" class="mega__link"><svg class="icon" aria-hidden="true"><use href="#i-heart-pulse" /></svg><span>Physician enquiries</span></a>
                     <a href="/departments/dental/" class="mega__link"><svg class="icon" aria-hidden="true"><use href="#i-tooth" /></svg><span>Dental Services</span></a>
                     <a href="/departments/ophthalmology/" class="mega__link"><svg class="icon" aria-hidden="true"><use href="#i-eye" /></svg><span>Ophthalmology (Eye Care)</span></a>
                     <a href="/departments/orthopaedics/" class="mega__link"><svg class="icon" aria-hidden="true"><use href="#i-bone" /></svg><span>Orthopaedics</span></a>
@@ -283,7 +293,9 @@
                   <div class="mega__col">
                     <p class="mega__heading">Tests and medicines</p>
                     <a href="/departments/laboratory/" class="mega__link"><svg class="icon" aria-hidden="true"><use href="#i-microscope" /></svg><span>Laboratory</span></a>
-                    <a href="/departments/imaging/" class="mega__link"><svg class="icon" aria-hidden="true"><use href="#i-scan" /></svg><span>Ultrasound &amp; X-ray</span></a>
+                    <a href="/departments/imaging/" class="mega__link"><svg class="icon" aria-hidden="true"><use href="#i-scan" /></svg><span>Radiology</span></a>
+                    <a href="/departments/ultrasound/" class="mega__link"><svg class="icon" aria-hidden="true"><use href="#i-scan" /></svg><span>Ultrasound</span></a>
+                    <a href="/departments/x-ray/" class="mega__link"><svg class="icon" aria-hidden="true"><use href="#i-scan" /></svg><span>X-ray</span></a>
                     <a href="/departments/pharmacy/" class="mega__link"><svg class="icon" aria-hidden="true"><use href="#i-pill" /></svg><span>Pharmacy</span></a>
                   </div>
                   <div class="mega__col">
@@ -312,6 +324,8 @@
               <a href="/patients/international/" class="dropdown__item">Coming from South Sudan, DR Congo or abroad</a>
               <a href="/packages/" class="dropdown__item">Health check packages</a>
               <a href="/health/" class="dropdown__item">Health information</a>
+              <a href="/health/#notices" class="dropdown__item">Health notices</a>
+              <a href="/contact/#sme" class="dropdown__item">SME enquiries</a>
             </div>
           </li>
           <li><a href="/emergency/" class="nav__link nav__link--urgent" data-section="/emergency/">Emergency</a></li>
@@ -336,7 +350,7 @@
       <a href="tel:+256772487959" data-fact-href="tel:phones.emergency" class="nav__mobile-urgent"><span class="pulse" aria-hidden="true"></span> Emergency, 24 hours: <span data-fact="phones.emergency">+256 772 487959</span></a>
       <a aria-current="page" href="/">Home</a>
       <details>
-        <summary>Departments <svg class="icon" aria-hidden="true"><use href="#i-chevron" /></svg></summary>
+        <summary>Departments &amp; Services <svg class="icon" aria-hidden="true"><use href="#i-chevron" /></svg></summary>
         <div>
           <!-- build:mobile-departments -->
             <a href="/emergency/">Accident &amp; Emergency</a>
@@ -350,19 +364,21 @@
             <a href="/departments/surgery/">General Surgery</a>
             <a href="/departments/obstetrics-gynaecology/">Obstetrics &amp; Gynaecology</a>
             <a href="/departments/ent/">ENT (Ear, Nose &amp; Throat)</a>
-            <a href="/departments/physician/">In-house Physician</a>
+            <a href="/departments/physician/">Physician enquiries</a>
             <a href="/departments/dental/">Dental Services</a>
             <a href="/departments/ophthalmology/">Ophthalmology (Eye Care)</a>
             <a href="/departments/orthopaedics/">Orthopaedics</a>
             <a href="/departments/laboratory/">Laboratory</a>
-            <a href="/departments/imaging/">Ultrasound &amp; X-ray</a>
+            <a href="/departments/imaging/">Radiology</a>
+            <a href="/departments/ultrasound/">Ultrasound</a>
+            <a href="/departments/x-ray/">X-ray</a>
             <a href="/departments/pharmacy/">Pharmacy</a>
             <a href="/departments/ambulance/">Ambulance Services</a>
           <!-- /build:mobile-departments -->
           <!-- build:doctors-link -->
             <a href="/doctors/">Find a doctor</a>
           <!-- /build:doctors-link -->
-          <a href="/departments/"><strong>All departments</strong></a>
+          <a href="/departments/"><strong>Departments &amp; Services</strong></a>
         </div>
       </details>
       <details>
@@ -378,6 +394,8 @@
           <a href="/patients/international/">Coming from South Sudan, DR Congo or abroad</a>
           <a href="/packages/">Health check packages</a>
           <a href="/health/">Health information</a>
+          <a href="/health/#notices">Health notices</a>
+          <a href="/contact/#sme">SME enquiries</a>
         </div>
       </details>
       <a href="/emergency/">Emergency</a>
@@ -482,7 +500,7 @@
     <section class="services-band" aria-labelledby="services-title">
       <div class="container">
         <div class="section__head section__head--center">
-          <h2 id="services-title">Our services</h2>
+          <h2 id="services-title">Departments &amp; Services</h2>
           <p>Specialist clinics, surgery, diagnostics and a 24-hour emergency unit in one hospital.</p>
         </div>
         <div class="services">
@@ -498,22 +516,22 @@
               <span class="service-tile__text">Specialist care for sick babies, children and teenagers, in clinic and on the ward.</span>
             </a>
             <a href="/departments/surgery/" class="service-tile">
-              <span class="service-tile__media"><img src="/assets/photos/operating-theatre-800.jpg" alt="" width="800" height="600" loading="lazy" style="object-position: 40% 50%" /></span>
+              <span class="service-tile__media"><img src="/assets/photos/service-surgery-800.jpg?v=a6b0c322" alt="" width="800" height="600" loading="lazy" /></span>
               <span class="service-tile__name">General Surgery <svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg></span>
               <span class="service-tile__text">Planned and emergency operations, from hernias and appendicitis to urological, gynaecological and orthopaedic surgery.</span>
             </a>
             <a href="/departments/obstetrics-gynaecology/" class="service-tile">
-              <span class="service-tile__media"><img src="/assets/photos/doctor-portrait-800.jpg" alt="" width="800" height="600" loading="lazy" style="object-position: 50% 25%" /></span>
+              <span class="service-tile__media"><img src="/assets/photos/service-obstetrics-gynaecology-800.jpg?v=b96f854e" alt="" width="800" height="600" loading="lazy" /></span>
               <span class="service-tile__name">Obstetrics &amp; Gynaecology <svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg></span>
               <span class="service-tile__text">Specialist care in pregnancy and for women’s health, with a gynaecology clinic every day.</span>
             </a>
-            <a href="/departments/physician/" class="service-tile">
-              <span class="service-tile__media"><img src="/assets/photos/blood-pressure-800.jpg" alt="" width="800" height="600" loading="lazy" style="object-position: 50% 40%" /></span>
-              <span class="service-tile__name">In-house Physician <svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg></span>
-              <span class="service-tile__text">A specialist physician for adults with high blood pressure, diabetes, heart, lung and kidney conditions.</span>
+            <a href="/departments/outpatient/" class="service-tile">
+              <span class="service-tile__media"><img src="/assets/photos/service-outpatient-800.jpg?v=93c47060" alt="" width="800" height="600" loading="lazy" /></span>
+              <span class="service-tile__name">Outpatient Clinic <svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg></span>
+              <span class="service-tile__text">See a doctor at any hour for illness, check-ups and referrals, with tests and medicines in the same building.</span>
             </a>
             <a href="/departments/laboratory/" class="service-tile">
-              <span class="service-tile__media"><img src="/assets/photos/laboratory-800.jpg" alt="" width="800" height="600" loading="lazy" style="object-position: 50% 50%" /></span>
+              <span class="service-tile__media"><img src="/assets/photos/service-laboratory-800.jpg?v=b70ba4ff" alt="" width="800" height="600" loading="lazy" /></span>
               <span class="service-tile__name">Laboratory <svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg></span>
               <span class="service-tile__text">Blood, urine and stool tests for diagnosis and check-ups, 24 hours a day, with most routine results the same day.</span>
             </a>
@@ -521,10 +539,10 @@
         </div>
         <div class="services-band__more">
           <div>
-            <h3>All departments</h3>
+            <h3>Departments &amp; Services</h3>
             <p>Search our departments and the services each one offers.</p>
           </div>
-          <a href="/departments/" class="btn btn--primary btn--lg">View all departments <svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg></a>
+          <a href="/departments/" class="btn btn--primary btn--lg">Browse departments &amp; services <svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg></a>
         </div>
       </div>
     </section>
@@ -534,7 +552,7 @@
         <div class="container">
           <div class="section__head section__head--split">
             <h2 id="doctors-title">Our team</h2>
-            <a href="/doctors/" class="text-link">Specialists and heads of departments <svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg></a>
+            <a href="/doctors/" class="text-link">Meet the team <svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg></a>
           </div>
           <div class="people">
             <a href="/doctors/#dr-odar-emmanuel" class="person">
@@ -545,19 +563,20 @@
             <a href="/doctors/#anthony-luluwa" class="person">
               <span class="person__photo"><span class="initials" aria-hidden="true">AL</span></span>
               <span class="person__name">Anthony Luluwa</span>
-              <span class="person__role">Head of Laboratory</span>
+              <span class="person__role">In-Charge – Laboratory</span>
             </a>
             <a href="/doctors/#achikane-sarah" class="person">
               <span class="person__photo"><img src="/assets/doctors/achikane-sarah.jpg" alt="" width="800" height="800" loading="lazy" /></span>
               <span class="person__name">Achikane Sarah</span>
-              <span class="person__role">Head of Midwives</span>
+              <span class="person__role">In-Charge – Midwifery</span>
             </a>
             <a href="/doctors/#ajidiru-scovia" class="person">
               <span class="person__photo"><img src="/assets/doctors/ajidiru-scovia.jpg" alt="" width="800" height="800" loading="lazy" /></span>
               <span class="person__name">Ajidiru Scovia</span>
-              <span class="person__role">Head of Nursing</span>
+              <span class="person__role">In-Charge – Nursing</span>
             </a>
           </div>
+          <p class="partners__links"><a class="text-link" href="/contact/#reception">Client Relations Officer / Receptionist</a></p>
         </div>
       </section>
     <!-- /build:doctor-highlights -->
@@ -567,6 +586,9 @@
         <div class="health-split__intro">
           <h2 id="health-title">Health information</h2>
           <p class="lead">Short, plain guides to common illnesses, pregnancy and children’s health, and when to come in.</p>
+          <!-- build:featured-notice -->
+            <p><a class="text-link" href="/health/#clinic-hours">Health notice · Updated clinic hours</a></p>
+          <!-- /build:featured-notice -->
           <a href="/health/" class="text-link">All health information <svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg></a>
         </div>
         <div class="article-grid article-grid--rows">
@@ -628,6 +650,7 @@
           <p class="partners__links">
             <a href="/patients/#paying" class="text-link">Payment and insurance details <svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg></a>
             <a href="/packages/" class="text-link">Health check packages <svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg></a>
+            <a href="/contact/#sme" class="text-link">SME enquiries <svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg></a>
           </p>
         </div>
       </section>
@@ -685,7 +708,11 @@
               </ul>
             </div>
             <dl class="hours-summary__other">
-              <div><dt>Dental clinic</dt><dd>Open 24 hours, Monday to Saturday</dd></div>
+              <div><dt>Antenatal clinic</dt><dd>Every day, 8:00 am – 5:00 pm</dd></div>
+              <div><dt>General Surgery consultations</dt><dd>Wednesday, 8:00 am – 5:00 pm</dd></div>
+              <div><dt>ENT clinic</dt><dd>Every day, 8:00 am – 5:00 pm</dd></div>
+              <div><dt>Dental clinic</dt><dd>Monday to Saturday, 8:00 am – 5:00 pm</dd></div>
+              <div><dt>Ophthalmology clinic</dt><dd>Monday to Saturday, 8:00 am – 1:00 pm</dd></div>
               <div><dt>Specialist clinics</dt><dd>On set days. <a class="link" href="/patients/#clinic-days">See the clinic days</a></dd></div>
             </dl>
           </div>
@@ -707,7 +734,7 @@
           </details>
           <details class="faq__item">
             <summary>Are you open at night, at weekends and on public holidays?<svg class="icon" aria-hidden="true"><use href="#i-chevron" /></svg></summary>
-            <p>Yes. Most of our services are open 24 hours a day, every day of the year. The dental clinic is open from Monday to Saturday, and the specialist clinics run on set days.</p>
+            <p>Yes. Emergency and outpatient care are open 24 hours a day. For routine visits, check the <a class="link" href="/patients/#clinic-days">clinic days and times</a> before travelling.</p>
           </details>
           <details class="faq__item">
             <summary>Do you accept insurance?<svg class="icon" aria-hidden="true"><use href="#i-chevron" /></svg></summary>
@@ -756,7 +783,7 @@
           <address><span data-fact="address.street">Plot 2, Abram Riji Road, Congoloya Cell, Nsambia, Central Division</span><br /><span data-fact="address.city">Arua City</span>, <span data-fact="address.region">West Nile</span>, <span data-fact="address.country">Uganda</span></address>
         </div>
         <div class="footer__col">
-          <strong>Departments</strong>
+          <strong>Departments &amp; Services</strong>
           <div class="footer__links">
           <!-- build:footer-departments -->
             <a href="/emergency/">Accident &amp; Emergency</a>
@@ -770,12 +797,14 @@
             <a href="/departments/surgery/">General Surgery</a>
             <a href="/departments/obstetrics-gynaecology/">Obstetrics &amp; Gynaecology</a>
             <a href="/departments/ent/">ENT (Ear, Nose &amp; Throat)</a>
-            <a href="/departments/physician/">In-house Physician</a>
+            <a href="/departments/physician/">Physician enquiries</a>
             <a href="/departments/dental/">Dental Services</a>
             <a href="/departments/ophthalmology/">Ophthalmology (Eye Care)</a>
             <a href="/departments/orthopaedics/">Orthopaedics</a>
             <a href="/departments/laboratory/">Laboratory</a>
-            <a href="/departments/imaging/">Ultrasound &amp; X-ray</a>
+            <a href="/departments/imaging/">Radiology</a>
+            <a href="/departments/ultrasound/">Ultrasound</a>
+            <a href="/departments/x-ray/">X-ray</a>
             <a href="/departments/pharmacy/">Pharmacy</a>
             <a href="/departments/ambulance/">Ambulance Services</a>
           <!-- /build:footer-departments -->
@@ -793,6 +822,8 @@
           <a href="/patients/international/">Coming from abroad</a>
           <a href="/packages/">Health check packages</a>
           <a href="/health/">Health information</a>
+          <a href="/health/#notices">Health notices</a>
+          <a href="/contact/#sme">SME enquiries</a>
         </div>
         <div class="footer__col">
           <strong>Hospital</strong>
@@ -831,6 +862,8 @@
         <ul class="footer__marks" aria-label="Licences and accreditations">
           <li><img class="licence-logo" src="/assets/licences/umdpc.png" alt="" width="48" height="48" loading="lazy" /><span><strong>Licensed by the Uganda Medical and Dental Practitioners Council</strong><small>Private hospital licence</small></span></li>
           <li><img class="licence-logo" src="/assets/licences/ahpc.png" alt="" width="48" height="48" loading="lazy" /><span><strong>Registered with the Allied Health Professionals Council of Uganda</strong></span></li>
+          <li><img class="licence-logo" src="/assets/licences/aec.png" alt="" width="48" height="48" loading="lazy" /><span><strong>Atomic Energy Council</strong></span></li>
+          <li><img class="licence-logo" src="/assets/licences/unmc.png" alt="" width="48" height="48" loading="lazy" /><span><strong>Our nurses are registered with the Uganda Nurses &amp; Midwives Council</strong></span></li>
         </ul>
       <!-- /build:footer-accreditations -->
       <div class="footer__bottom">
@@ -855,7 +888,7 @@
   </a>
   <button class="back-to-top" id="backToTop" type="button" aria-label="Back to top"><svg class="icon" aria-hidden="true"><use href="#i-up" /></svg></button>
   <script src="/js/modules/nav.js?v=8fe5545f" defer></script>
-  <script src="/js/modules/ui.js?v=ff6b5fad" defer></script>
+  <script src="/js/modules/ui.js?v=7f3a2f97" defer></script>
   <script src="/js/modules/checklist.js?v=6b28cb31" defer></script>
   <!-- /shell:footer -->
 </body>

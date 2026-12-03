@@ -23,7 +23,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Parkinsans:wght@500;600;700;800&family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/css/site.css?v=dc6a31c1" />
+  <link rel="stylesheet" href="/css/site.css?v=ea977381" />
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png" />
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
@@ -114,7 +114,7 @@
       <nav class="nav__primary" aria-label="Primary">
         <ul class="nav__menu">
           <li class="has-dropdown">
-            <a href="/departments/" class="nav__link" data-section="/departments/" aria-expanded="false" aria-haspopup="true">Departments <svg class="icon" aria-hidden="true"><use href="#i-chevron" /></svg></a>
+            <a href="/departments/" class="nav__link" data-section="/departments/" aria-expanded="false" aria-haspopup="true">Departments &amp; Services <svg class="icon" aria-hidden="true"><use href="#i-chevron" /></svg></a>
             <div class="dropdown mega">
               <div class="mega__grid">
                 <!-- build:nav-departments -->
@@ -137,7 +137,7 @@
                     <a href="/departments/surgery/" class="mega__link"><svg class="icon" aria-hidden="true"><use href="#i-scalpel" /></svg><span>General Surgery</span></a>
                     <a href="/departments/obstetrics-gynaecology/" class="mega__link"><svg class="icon" aria-hidden="true"><use href="#i-venus" /></svg><span>Obstetrics &amp; Gynaecology</span></a>
                     <a href="/departments/ent/" class="mega__link"><svg class="icon" aria-hidden="true"><use href="#i-ear" /></svg><span>ENT (Ear, Nose &amp; Throat)</span></a>
-                    <a href="/departments/physician/" class="mega__link"><svg class="icon" aria-hidden="true"><use href="#i-heart-pulse" /></svg><span>In-house Physician</span></a>
+                    <a href="/departments/physician/" class="mega__link"><svg class="icon" aria-hidden="true"><use href="#i-heart-pulse" /></svg><span>Physician enquiries</span></a>
                     <a href="/departments/dental/" class="mega__link"><svg class="icon" aria-hidden="true"><use href="#i-tooth" /></svg><span>Dental Services</span></a>
                     <a href="/departments/ophthalmology/" class="mega__link"><svg class="icon" aria-hidden="true"><use href="#i-eye" /></svg><span>Ophthalmology (Eye Care)</span></a>
                     <a href="/departments/orthopaedics/" class="mega__link"><svg class="icon" aria-hidden="true"><use href="#i-bone" /></svg><span>Orthopaedics</span></a>
@@ -145,7 +145,9 @@
                   <div class="mega__col">
                     <p class="mega__heading">Tests and medicines</p>
                     <a href="/departments/laboratory/" class="mega__link"><svg class="icon" aria-hidden="true"><use href="#i-microscope" /></svg><span>Laboratory</span></a>
-                    <a href="/departments/imaging/" class="mega__link"><svg class="icon" aria-hidden="true"><use href="#i-scan" /></svg><span>Ultrasound &amp; X-ray</span></a>
+                    <a href="/departments/imaging/" class="mega__link"><svg class="icon" aria-hidden="true"><use href="#i-scan" /></svg><span>Radiology</span></a>
+                    <a href="/departments/ultrasound/" class="mega__link"><svg class="icon" aria-hidden="true"><use href="#i-scan" /></svg><span>Ultrasound</span></a>
+                    <a href="/departments/x-ray/" class="mega__link"><svg class="icon" aria-hidden="true"><use href="#i-scan" /></svg><span>X-ray</span></a>
                     <a href="/departments/pharmacy/" class="mega__link"><svg class="icon" aria-hidden="true"><use href="#i-pill" /></svg><span>Pharmacy</span></a>
                   </div>
                   <div class="mega__col">
@@ -174,6 +176,8 @@
               <a href="/patients/international/" class="dropdown__item">Coming from South Sudan, DR Congo or abroad</a>
               <a href="/packages/" class="dropdown__item">Health check packages</a>
               <a href="/health/" class="dropdown__item">Health information</a>
+              <a href="/health/#notices" class="dropdown__item">Health notices</a>
+              <a href="/contact/#sme" class="dropdown__item">SME enquiries</a>
             </div>
           </li>
           <li><a href="/emergency/" class="nav__link nav__link--urgent" data-section="/emergency/">Emergency</a></li>
@@ -198,7 +202,7 @@
       <a href="tel:+256772487959" data-fact-href="tel:phones.emergency" class="nav__mobile-urgent"><span class="pulse" aria-hidden="true"></span> Emergency, 24 hours: <span data-fact="phones.emergency">+256 772 487959</span></a>
       <a href="/">Home</a>
       <details>
-        <summary>Departments <svg class="icon" aria-hidden="true"><use href="#i-chevron" /></svg></summary>
+        <summary>Departments &amp; Services <svg class="icon" aria-hidden="true"><use href="#i-chevron" /></svg></summary>
         <div>
           <!-- build:mobile-departments -->
             <a href="/emergency/">Accident &amp; Emergency</a>
@@ -212,19 +216,21 @@
             <a href="/departments/surgery/">General Surgery</a>
             <a href="/departments/obstetrics-gynaecology/">Obstetrics &amp; Gynaecology</a>
             <a href="/departments/ent/">ENT (Ear, Nose &amp; Throat)</a>
-            <a href="/departments/physician/">In-house Physician</a>
+            <a href="/departments/physician/">Physician enquiries</a>
             <a href="/departments/dental/">Dental Services</a>
             <a href="/departments/ophthalmology/">Ophthalmology (Eye Care)</a>
             <a href="/departments/orthopaedics/">Orthopaedics</a>
             <a href="/departments/laboratory/">Laboratory</a>
-            <a href="/departments/imaging/">Ultrasound &amp; X-ray</a>
+            <a href="/departments/imaging/">Radiology</a>
+            <a href="/departments/ultrasound/">Ultrasound</a>
+            <a href="/departments/x-ray/">X-ray</a>
             <a href="/departments/pharmacy/">Pharmacy</a>
             <a href="/departments/ambulance/">Ambulance Services</a>
           <!-- /build:mobile-departments -->
           <!-- build:doctors-link -->
             <a href="/doctors/">Find a doctor</a>
           <!-- /build:doctors-link -->
-          <a href="/departments/"><strong>All departments</strong></a>
+          <a href="/departments/"><strong>Departments &amp; Services</strong></a>
         </div>
       </details>
       <details>
@@ -240,6 +246,8 @@
           <a href="/patients/international/">Coming from South Sudan, DR Congo or abroad</a>
           <a href="/packages/">Health check packages</a>
           <a href="/health/">Health information</a>
+          <a href="/health/#notices">Health notices</a>
+          <a href="/contact/#sme">SME enquiries</a>
         </div>
       </details>
       <a href="/emergency/">Emergency</a>
@@ -339,7 +347,7 @@
 
           <section class="block" id="hours" aria-labelledby="hours-title">
             <h2 id="hours-title">Opening hours</h2>
-            <p>Most of our services are open 24 hours, every day. The dental clinic is open from Monday to Saturday, and the specialist clinics run on set days, shown below.</p>
+            <p>Emergency care is available day and night. Check the hours below before travelling for a clinic consultation.</p>
             <div class="hours-card" style="margin-top:1.5rem">
               <table class="hours-table">
                 <caption class="sr-only">Opening hours by service</caption>
@@ -354,7 +362,11 @@
                     <tr><th scope="row">Pharmacy</th><td>Open 24 hours, every day</td></tr>
                     <tr><th scope="row">Ambulance</th><td>Available 24 hours, every day</td></tr>
                     <tr><th scope="row">Imaging (ultrasound and X-ray)</th><td>Open 24 hours, every day</td></tr>
-                    <tr><th scope="row">Dental clinic</th><td>Open 24 hours, Monday to Saturday</td></tr>
+                    <tr><th scope="row">Antenatal clinic</th><td>Every day, 8:00 am – 5:00 pm</td></tr>
+                    <tr><th scope="row">General Surgery consultations</th><td>Wednesday, 8:00 am – 5:00 pm</td></tr>
+                    <tr><th scope="row">ENT clinic</th><td>Every day, 8:00 am – 5:00 pm</td></tr>
+                    <tr><th scope="row">Dental clinic</th><td>Monday to Saturday, 8:00 am – 5:00 pm</td></tr>
+                    <tr><th scope="row">Ophthalmology clinic</th><td>Monday to Saturday, 8:00 am – 1:00 pm</td></tr>
                   <!-- /build:hours -->
                 </tbody>
               </table>
@@ -368,10 +380,13 @@
               <table class="hours-table timetable">
                 <thead><tr><th scope="col">Clinic</th><th scope="col">Days</th><th scope="col">Time</th></tr></thead>
                 <tbody>
-                  <tr><th scope="row"><a href="/departments/antenatal/">Antenatal clinic</a></th><td>Every day</td><td>24 hours</td></tr>
-                  <tr><th scope="row"><a href="/departments/imaging/">Pregnancy and specialist ultrasound</a></th><td>Every day</td><td>24 hours</td></tr>
+                  <tr><th scope="row"><a href="/departments/antenatal/">Antenatal clinic</a></th><td>Every day</td><td>8:00 am – 5:00 pm</td></tr>
+                  <tr><th scope="row"><a href="/departments/ultrasound/">Pregnancy and specialist ultrasound</a></th><td>Every day</td><td>24 hours</td></tr>
                   <tr><th scope="row"><a href="/departments/obstetrics-gynaecology/">Gynaecology clinic</a></th><td>Every day</td><td>24 hours</td></tr>
-                  <tr><th scope="row"><a href="/departments/surgery/">Surgical clinic</a></th><td>Tuesday</td><td>24 hours</td></tr>
+                  <tr><th scope="row"><a href="/departments/surgery/">General Surgery consultations</a></th><td>Wednesday</td><td>8:00 am – 5:00 pm</td></tr>
+                  <tr><th scope="row"><a href="/departments/ent/">ENT clinic</a></th><td>Every day</td><td>8:00 am – 5:00 pm</td></tr>
+                  <tr><th scope="row"><a href="/departments/dental/">Dental clinic</a></th><td>Monday to Saturday</td><td>8:00 am – 5:00 pm</td></tr>
+                  <tr><th scope="row"><a href="/departments/ophthalmology/">Ophthalmology clinic</a></th><td>Monday to Saturday</td><td>8:00 am – 1:00 pm</td></tr>
                   <tr><th scope="row"><a href="/departments/paediatrics/">Paediatric clinic</a></th><td>Friday, Saturday and Sunday</td><td>8:00 am – 5:00 pm</td></tr>
                   <tr><th scope="row"><a href="/departments/immunisation/">Immunisation clinic</a></th><td>Monday and Friday</td><td>8:00 am – 1:00 pm</td></tr>
                 </tbody>
@@ -472,7 +487,7 @@
                     <tr><th scope="row">General wards</th><td>6:00 – 8:00 am, 1:00 – 2:00 pm and 5:00 – 8:00 pm</td><td>Two visitors at a bedside</td></tr>
                     <tr><th scope="row">Maternity ward</th><td>6:00 – 8:00 am, 1:00 – 2:00 pm and 5:00 – 8:00 pm</td><td>The partner and one other adult</td></tr>
                     <tr><th scope="row">Children’s ward</th><td>6:00 – 8:00 am, 1:00 – 2:00 pm and 5:00 – 8:00 pm</td><td>One parent or caregiver may stay overnight</td></tr>
-                    <tr><th scope="row">Neonatal ICU</th><td>6:00 – 8:00 am, 1:00 – 2:00 pm and 5:00 – 8:00 pm</td><td>Parents at any time. No other visitors, to protect babies from infection</td></tr>
+                    <tr><th scope="row">Neonatal ICU</th><td>No visiting hours</td><td>Parents and caregivers can contact the neonatal team through reception for guidance.</td></tr>
                   <!-- /build:visiting-by-ward -->
                 </tbody>
               </table>
@@ -539,7 +554,7 @@
             <h2 id="feedback-title">Feedback and complaints</h2>
             <p>We want to hear what we do well and where we can do better. Compliments help us thank the people who cared for you; complaints help us put things right.</p>
             <ol class="number-list" style="margin-top:1.5rem">
-              <li><strong>Speak to us on the spot.</strong> Most concerns can be solved straight away by the nurse in charge or the head of the department.</li>
+              <li><strong>Speak to us on the spot.</strong> Ask the nurse on duty or the department in-charge for help.</li>
               <li><strong>Ask for the hospital administrator</strong> if you are not satisfied, or contact us by email at <a class="link" href="mailto:fcc.arua@gmail.com" data-fact-href="mailto:email" data-fact="email">fcc.arua@gmail.com</a> or on WhatsApp.</li>
               <li><strong>We will listen, look into it and reply.</strong> Your care will not be affected in any way by a complaint.</li>
             </ol>
@@ -563,7 +578,7 @@
           <address><span data-fact="address.street">Plot 2, Abram Riji Road, Congoloya Cell, Nsambia, Central Division</span><br /><span data-fact="address.city">Arua City</span>, <span data-fact="address.region">West Nile</span>, <span data-fact="address.country">Uganda</span></address>
         </div>
         <div class="footer__col">
-          <strong>Departments</strong>
+          <strong>Departments &amp; Services</strong>
           <div class="footer__links">
           <!-- build:footer-departments -->
             <a href="/emergency/">Accident &amp; Emergency</a>
@@ -577,12 +592,14 @@
             <a href="/departments/surgery/">General Surgery</a>
             <a href="/departments/obstetrics-gynaecology/">Obstetrics &amp; Gynaecology</a>
             <a href="/departments/ent/">ENT (Ear, Nose &amp; Throat)</a>
-            <a href="/departments/physician/">In-house Physician</a>
+            <a href="/departments/physician/">Physician enquiries</a>
             <a href="/departments/dental/">Dental Services</a>
             <a href="/departments/ophthalmology/">Ophthalmology (Eye Care)</a>
             <a href="/departments/orthopaedics/">Orthopaedics</a>
             <a href="/departments/laboratory/">Laboratory</a>
-            <a href="/departments/imaging/">Ultrasound &amp; X-ray</a>
+            <a href="/departments/imaging/">Radiology</a>
+            <a href="/departments/ultrasound/">Ultrasound</a>
+            <a href="/departments/x-ray/">X-ray</a>
             <a href="/departments/pharmacy/">Pharmacy</a>
             <a href="/departments/ambulance/">Ambulance Services</a>
           <!-- /build:footer-departments -->
@@ -600,6 +617,8 @@
           <a href="/patients/international/">Coming from abroad</a>
           <a href="/packages/">Health check packages</a>
           <a href="/health/">Health information</a>
+          <a href="/health/#notices">Health notices</a>
+          <a href="/contact/#sme">SME enquiries</a>
         </div>
         <div class="footer__col">
           <strong>Hospital</strong>
@@ -638,6 +657,8 @@
         <ul class="footer__marks" aria-label="Licences and accreditations">
           <li><img class="licence-logo" src="/assets/licences/umdpc.png" alt="" width="48" height="48" loading="lazy" /><span><strong>Licensed by the Uganda Medical and Dental Practitioners Council</strong><small>Private hospital licence</small></span></li>
           <li><img class="licence-logo" src="/assets/licences/ahpc.png" alt="" width="48" height="48" loading="lazy" /><span><strong>Registered with the Allied Health Professionals Council of Uganda</strong></span></li>
+          <li><img class="licence-logo" src="/assets/licences/aec.png" alt="" width="48" height="48" loading="lazy" /><span><strong>Atomic Energy Council</strong></span></li>
+          <li><img class="licence-logo" src="/assets/licences/unmc.png" alt="" width="48" height="48" loading="lazy" /><span><strong>Our nurses are registered with the Uganda Nurses &amp; Midwives Council</strong></span></li>
         </ul>
       <!-- /build:footer-accreditations -->
       <div class="footer__bottom">
@@ -662,7 +683,7 @@
   </a>
   <button class="back-to-top" id="backToTop" type="button" aria-label="Back to top"><svg class="icon" aria-hidden="true"><use href="#i-up" /></svg></button>
   <script src="/js/modules/nav.js?v=8fe5545f" defer></script>
-  <script src="/js/modules/ui.js?v=ff6b5fad" defer></script>
+  <script src="/js/modules/ui.js?v=7f3a2f97" defer></script>
   <script src="/js/modules/checklist.js?v=6b28cb31" defer></script>
   <!-- /shell:footer -->
 </body>

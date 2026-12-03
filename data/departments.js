@@ -36,7 +36,7 @@ const DEPARTMENTS = [
 
   {
     slug: 'outpatient',
-    photo: { file: 'waiting-area', alt: 'Rows of seats and the reception desk in the Life Care waiting area.', position: '40% 60%' },
+    photo: { file: 'service-outpatient', generated: true, alt: 'A clinician listening to a patient during an outpatient consultation.' },
     keywords: 'opd doctor consultation fever malaria cough general check-up medical form walk-in',
     name: 'Outpatient Clinic',
     category: 'urgent',
@@ -178,7 +178,7 @@ const DEPARTMENTS = [
 
   {
     slug: 'antenatal',
-    photo: { file: 'antenatal-scan', stock: true, alt: 'Two health workers smile as they scan a patient with an ultrasound machine.', position: '55% 40%' },
+    photo: { file: 'service-antenatal', generated: true, alt: 'A midwife reviewing an antenatal card with a pregnant woman.' },
     keywords: 'antenatal anc pregnancy pregnant check-up clinic mother baby scan',
     name: 'Antenatal Care',
     category: 'family',
@@ -267,7 +267,7 @@ const DEPARTMENTS = [
     slug: 'neonatal-icu',
     bookable: false,
     whenTitle: 'How babies are admitted',
-    photo: { file: 'neonatal-unit', alt: 'An incubator, a baby warmer and monitoring equipment in the Life Care Neonatal ICU.', position: '50% 50%' },
+    photo: { file: 'service-neonatal-icu', generated: true, alt: 'A neonatal nurse checking a newborn incubator.' },
     keywords: 'neonatal nicu newborn premature preterm baby special care jaundice incubator',
     name: 'Neonatal ICU',
     category: 'family',
@@ -277,7 +277,7 @@ const DEPARTMENTS = [
     summary: 'Round-the-clock care for newborns who are born early, small or unwell, with parents involved in their care.',
     intro: [
       'Some babies need extra care in their first days or weeks: babies born early or small, and babies with breathing problems, infection or jaundice. Our Neonatal Intensive Care Unit cares for them day and night.',
-      'Parents can be with their baby at any time. The nurses help mothers to express milk and to breastfeed as soon as the baby is able.',
+      'The Neonatal ICU has no visiting hours. Parents and caregivers can ask reception to connect them with the neonatal team. The nurses help mothers to express milk and to breastfeed as soon as the baby is able.',
     ],
     services: [
       ['Premature and small babies', 'Warmth, feeding support and close monitoring for babies born early or small.'],
@@ -308,7 +308,7 @@ const DEPARTMENTS = [
       'A parent’s ID and your insurance card',
     ],
     faqs: [
-      ['Can I stay with my baby?', 'Yes. Parents can be with their baby at any time. Other visitors are not allowed, to protect babies from infection.'],
+      ['Can I stay with my baby?', 'Please speak with the neonatal team about arrangements for your baby. The unit has no visiting hours.'],
       ['Can I breastfeed my baby in the unit?', 'Yes, as soon as your baby is able. Until then, the nurses will help you express milk so your baby can be fed with it.'],
       ['How long will my baby stay?', 'It depends on why your baby was admitted and how quickly they improve. The doctors will explain your baby’s progress every day.'],
     ],
@@ -375,11 +375,11 @@ const DEPARTMENTS = [
     name: 'General Surgery',
     category: 'specialist',
     icon: 'scalpel',
-    photo: { file: 'operating-theatre', alt: 'The Life Care operating theatre, with the anaesthetic machine, theatre light and operating table.', position: '40% 50%' },
+    photo: { file: 'service-surgery', generated: true, alt: 'A surgical team preparing a draped operating table.' },
     card: 'Planned and emergency operations, from hernias and appendicitis to urological, gynaecological and orthopaedic surgery.',
     summary: 'Assessment, operations and recovery care for general surgical conditions, planned or in an emergency.',
     intro: [
-      'Our surgeon sees you in the surgical clinic on Tuesdays, explains your options and what to expect, and plans your operation with you. Emergency operations, such as for appendicitis, are performed day and night.',
+      'Our surgeon sees you in the surgical clinic on Wednesdays from 8 am to 5 pm, explains your options and what to expect, and plans your operation with you. Emergency operations, such as for appendicitis, are performed day and night.',
       'Before any operation we explain the procedure, its benefits and risks and the anaesthetic, give you an estimate of the cost, and ask for your written consent.',
     ],
     services: [
@@ -424,7 +424,7 @@ const DEPARTMENTS = [
 
   {
     slug: 'obstetrics-gynaecology',
-    photo: { file: 'doctor-portrait', stock: true, alt: 'A smiling doctor in a white coat with a stethoscope.', position: '50% 25%' },
+    photo: { file: 'service-obstetrics-gynaecology', generated: true, alt: 'A clinician speaking with a woman during a private consultation.' },
     keywords: 'obstetrics gynaecology gynecology obstetrician gynaecologist women period fertility infertility family planning contraception cervical screening fibroids caesarean high-risk pregnancy',
     name: 'Obstetrics & Gynaecology',
     category: 'specialist',
@@ -518,41 +518,23 @@ const DEPARTMENTS = [
 
   {
     slug: 'physician',
-    photo: { file: 'blood-pressure', stock: true, alt: 'A clinician in blue scrubs checks an older man’s blood pressure.', position: '50% 40%' },
-    keywords: 'physician internal medicine blood pressure hypertension sugar diabetes asthma heart kidney chronic adult',
-    name: 'In-house Physician',
+    name: 'Physician enquiries',
     category: 'specialist',
     icon: 'heart-pulse',
-    card: 'A specialist physician for adults with high blood pressure, diabetes, heart, lung and kidney conditions.',
-    summary: 'A specialist physician in the hospital, for adults with long-term and complex medical conditions and serious illness.',
-    intro: [
-      'Conditions such as high blood pressure and diabetes often cause no symptoms until they have done harm. Our in-house physician finds them early and works with you to keep them under control, with regular reviews, clear advice and medicines you understand.',
-      'The physician also cares for adults admitted with serious medical illness, such as severe malaria, pneumonia or the complications of a long-term condition, and advises the other teams in the hospital.',
-    ],
+    keywords: 'adult medicine specialist physician internal medicine referral',
+    bookable: false,
+    acceptsReferrals: false,
+    availability: 'Contact reception',
+    card: 'Ask reception about access to a specialist in adult medicine.',
+    summary: 'There is no resident specialist physician at Life Care. Call reception before travelling for a physician consultation.',
+    intro: ['Our outpatient clinicians see adults every day. If you need specialist care, ask the team about the next step.'],
     services: [
-      ['High blood pressure', 'Diagnosis, treatment and regular reviews to protect your heart, brain and kidneys.'],
-      ['Diabetes', 'Blood sugar monitoring, medicines and advice on diet, activity and care of your feet and eyes.'],
-      ['Asthma and lung conditions', 'Assessment, inhaler technique and plans that help you breathe more easily.'],
-      ['Heart and kidney conditions', 'Assessment and long-term follow-up, with referral for specialised tests when they are needed.'],
-      ['Serious infections', 'Inpatient care for severe malaria, typhoid, pneumonia and other infections that need close monitoring.'],
-      ['Health screening', 'Checks of blood pressure, blood sugar, cholesterol, kidney and liver function.'],
+      ['Specialist enquiries', 'Reception can help you find out how to access a physician consultation.'],
     ],
-    whenToCome: [
-      'You have been told your blood pressure or blood sugar is high',
-      'You are always tired, very thirsty or passing urine often',
-      'You have frequent headaches, swollen feet or get breathless easily',
-      'You need a review and repeat medicines for a long-term condition',
-      'You are over 40 and have never had your blood pressure or sugar checked',
-    ],
-    bring: [
-      'All the medicines you are taking, in their packets',
-      'Your treatment book or previous results',
-      'National ID, refugee ID or passport, and your insurance card',
-    ],
+    whenToCome: ['Call ahead if your clinician has asked you to see a specialist physician.'],
+    bring: ['Your referral letter and previous results, if available.'],
     faqs: [
-      ['How often should I come for a review?', 'It depends on your condition and how well it is controlled. The physician will agree a review plan with you; many patients with stable blood pressure or diabetes come every one to three months.'],
-      ['Can I get my repeat medicines here?', 'Yes. Bring your current medicines or prescription to your review. The physician will renew your prescription and our pharmacy can dispense it the same day.'],
-      ['Should I stop my medicine when I feel well?', 'No. Blood pressure and diabetes medicines work only while you take them. Talk to your doctor before stopping or changing any medicine.'],
+      ['Can I book a physician through this website?', 'Call reception to discuss availability and referral arrangements.'],
     ],
     related: ['laboratory', 'pharmacy', 'inpatient'],
   },
@@ -564,9 +546,8 @@ const DEPARTMENTS = [
     name: 'Dental Services',
     category: 'specialist',
     icon: 'tooth',
-    hours: 'Dental clinic',
     card: 'Check-ups, cleaning, fillings, root canal treatment, extractions and whitening for the whole family.',
-    summary: 'Check-ups, cleaning, fillings, root canal treatment and extractions for adults and children, 24 hours a day from Monday to Saturday.',
+    summary: 'Check-ups, cleaning, fillings, root canal treatment and extractions for adults and children, Monday to Saturday from 8 am to 5 pm.',
     intro: [
       'Toothache, bleeding gums and broken teeth are painful, but most dental problems can be prevented, or treated simply when they are caught early. Our dental team treats the problem today and helps you keep your teeth healthy.',
       'The dental clinic handles everything from minor procedures to major dental surgery, with dental X-rays in the same building.',
@@ -663,7 +644,7 @@ const DEPARTMENTS = [
 
   {
     slug: 'orthopaedics',
-    photo: { file: 'x-ray-room', alt: 'The X-ray machine and table at Life Care, where fractures and joint problems are imaged.', position: '40% 60%' },
+    photo: { file: 'service-orthopaedics', generated: true, alt: 'A clinician checking a patient’s supported forearm.' },
     keywords: 'orthopaedics orthopedics bone fracture broken joint knee hip back pain sprain cast plaster replacement arthroscopy acl ligament tendon spine arthritis gout sports physiotherapy rehabilitation',
     name: 'Orthopaedics',
     category: 'specialist',
@@ -721,7 +702,7 @@ const DEPARTMENTS = [
 
   {
     slug: 'laboratory',
-    photo: { file: 'laboratory', alt: 'Blood analysers and a computer on the bench in the Life Care laboratory.', position: '50% 50%' },
+    photo: { file: 'service-laboratory', generated: true, alt: 'A laboratory professional examining a sample through a microscope.' },
     keywords: 'lab test blood urine stool malaria hiv typhoid sugar results electrolytes liver kidney h pylori hepatitis',
     name: 'Laboratory',
     category: 'support',
@@ -763,7 +744,8 @@ const DEPARTMENTS = [
     slug: 'imaging',
     photo: { file: 'ultrasound-room', alt: 'The ultrasound scanner beside the examination couch in the Life Care scan room.', position: '40% 50%' },
     keywords: 'scan ultrasound x-ray xray radiology pregnancy scan imaging ecg echo echocardiography heart doppler hsg transvaginal',
-    name: 'Ultrasound & X-ray',
+    name: 'Radiology',
+    children: ['ultrasound', 'x-ray'],
     category: 'support',
     icon: 'scan',
     hours: 'Imaging (ultrasound and X-ray)',
@@ -798,6 +780,50 @@ const DEPARTMENTS = [
       ['When will I get my report?', 'Most reports are ready on the same day. Your clinician will go through the result with you.'],
     ],
     related: ['antenatal', 'orthopaedics', 'outpatient'],
+  },
+
+  {
+    slug: 'ultrasound',
+    parent: 'imaging',
+    photo: { file: 'antenatal-scan', stock: true, alt: 'Two health workers using an ultrasound scanner during a patient examination.', position: '55% 40%' },
+    name: 'Ultrasound',
+    category: 'support',
+    icon: 'scan',
+    keywords: 'radiology sonography pregnancy pelvic abdominal doppler scan',
+    hours: 'Imaging (ultrasound and X-ray)',
+    card: 'Pregnancy, pelvic, abdominal and specialist scans from the Radiology team.',
+    summary: 'The Radiology team provides ultrasound scans for pregnancy and other examinations requested by your clinician.',
+    intro: ['Bring your scan request so the team can identify the examination you need and explain how to prepare.'],
+    services: [
+      ['Pregnancy and pelvic scans', 'Scans to assess a pregnancy or examine the womb and ovaries.'],
+      ['Abdominal and specialist scans', 'Scans of abdominal organs, soft tissues and blood flow, depending on your request.'],
+    ],
+    whenToCome: ['When your clinician gives you a request for an ultrasound scan.'],
+    bring: ['Your request form and any previous scan reports.'],
+    faqs: [['How should I prepare?', 'Contact Radiology with the name of your scan so the team can give you the preparation instructions for that examination.']],
+    related: ['imaging', 'x-ray', 'antenatal'],
+  },
+
+  {
+    slug: 'x-ray',
+    photo: { file: 'service-x-ray', generated: true, alt: 'A radiographer standing beside an upright X-ray detector.' },
+    parent: 'imaging',
+    name: 'X-ray',
+    category: 'support',
+    icon: 'scan',
+    keywords: 'radiology radiography xray chest bones joints fracture contrast',
+    hours: 'Imaging (ultrasound and X-ray)',
+    card: 'Chest, bone and joint X-rays from the Radiology team.',
+    summary: 'The Radiology team takes X-rays requested by your clinician and provides a written report.',
+    intro: ['Bring your request form so the radiographer can check which examination you need.'],
+    services: [
+      ['General X-rays', 'Chest, bone and joint examinations.'],
+      ['Contrast examinations', 'Contact Radiology for arrangements if your clinician has requested a contrast study.'],
+    ],
+    whenToCome: ['When your clinician requests an X-ray.'],
+    bring: ['Your request form and any previous X-rays or reports.'],
+    faqs: [['Where does my report go?', 'The Radiology team prepares a report for the clinician who requested your examination.']],
+    related: ['imaging', 'ultrasound', 'orthopaedics'],
   },
 
   {
@@ -844,7 +870,7 @@ const DEPARTMENTS = [
 
   {
     slug: 'ambulance',
-    photo: { file: 'hospital-exterior', alt: 'The Life Care ambulance, its blue light on the roof, parked outside the hospital building.', position: '35% 70%' },
+    photo: { file: 'service-ambulance', generated: true, alt: 'A white ambulance with a front bull bar and roof lights outside a hospital.' },
     bookable: false,
     callLine: 'emergency',
     whenTitle: 'When to call the ambulance',

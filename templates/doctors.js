@@ -7,7 +7,7 @@ module.exports = function renderDoctors(doctors, { site, icon, escapeHtml: e, de
   const card = (doc, lead) => {
     const dept = deptOf(doc.department);
     const keywords = [doc.name, doc.role, dept && dept.name, dept && dept.keywords, doc.languages, doc.qualifications].filter(Boolean).join(' ').toLowerCase();
-    // Only doctors can be booked; heads of departments are listed for information.
+    // Only doctors can be booked; department in-charges are listed for information.
     const doctor = doc.group === 'director' || doc.group === 'specialist';
     const facts = [
       doc.qualifications && ['Qualifications', doc.qualifications],
@@ -36,7 +36,7 @@ ${facts.map(([k, v]) => `                <div><dt>${k}</dt><dd>${e(v)}</dd></div
   const GROUPS = [
     { id: 'director', name: 'Managing Director', lead: true },
     { id: 'specialist', name: 'Specialist doctors' },
-    { id: 'head', name: 'Heads of departments' },
+    { id: 'head', name: 'Department in-charges and administration' },
   ];
   const groups = GROUPS
     .map((g) => ({ g, docs: doctors.filter((doc) => doc.group === g.id) }))
@@ -88,7 +88,7 @@ ${x.docs.map((doc) => card(doc, x.g.lead)).join('\n')}
           </ol>
         </nav>
         <h1>Find a doctor</h1>
-        <p class="lead">Our Managing Director${doctors.some((doc) => doc.group === 'specialist') ? ', specialist doctors' : ''} and heads of departments. Search by name, role or department.</p>
+        <p class="lead">Our Managing Director${doctors.some((doc) => doc.group === 'specialist') ? ', specialist doctors' : ''} and the staff in charge of our departments. Search by name, role or department.</p>
       </div>
     </section>
 
