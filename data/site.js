@@ -22,10 +22,10 @@ module.exports = {
 
   // Contact details confirmed by the hospital on 29 October 2026.
   phones: {
-    main: '+256 392 656378', // reception and general enquiries
-    emergency: '+256 772 487959', // answered day and night
+    main: '0201036498', // reception and general enquiries
+    emergency: '0201036498', // answered day and night
     whatsapp: '+256 772 487859', // appointment requests arrive here
-    referral: '+256 392 656378', // for health workers; no separate line was given, so this is reception
+    referral: '0201036498', // for health workers; no separate line was given, so this is reception
   },
   email: 'fcc.arua@gmail.com',
   careersEmail: 'fcc.arua@gmail.com', // no separate careers address was given
