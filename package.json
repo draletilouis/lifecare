@@ -4,10 +4,9 @@
   "private": true,
   "description": "Website for Life Care Hospital, Arua, Uganda",
   "scripts": {
-    "build": "node scripts/build.js",
+    "build": "node scripts/static.cjs",
     "check": "node scripts/build.js --check",
-    "dev": "node scripts/build.js && npx serve@14.2.6 . -l 8790",
-    "start": "node scripts/build.js --deploy && npx serve@14.2.6 . -l $PORT"
+    "dev": "node scripts/build.js && npx serve@14.2.6 . -l 8790"
   },
   "engines": {
     "node": ">=18"
