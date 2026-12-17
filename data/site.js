@@ -105,7 +105,7 @@ module.exports = {
   // Ownership codes for search consoles, shown as meta tags on every page. Paste only the code from
   // the content="..." part. Leave empty when the site is verified another way (for example by DNS).
   verification: {
-    google: '', // Google Search Console, "HTML tag" method
+    google: '4r-fU2mhqwr9aYZFT0IsT7RcazvTzLOlzM5L3Walk7M', // Google Search Console, "HTML tag" method
     bing: '', // Bing Webmaster Tools, "Meta tag" method
   },
 

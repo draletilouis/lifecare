@@ -1,154 +1,154 @@
 {
   "/": {
-    "hash": "46ea75b34f3f",
+    "hash": "6c9671c23018",
     "date": "2026-12-17"
   },
   "/departments/": {
-    "hash": "80f4111ce1bc",
+    "hash": "76649ae3dc73",
     "date": "2026-12-17"
   },
   "/departments/outpatient/": {
-    "hash": "86639dcffee8",
+    "hash": "a54108bf860e",
     "date": "2026-12-17"
   },
   "/departments/inpatient/": {
-    "hash": "362c3942a784",
+    "hash": "60d10f567da9",
     "date": "2026-12-17"
   },
   "/departments/maternity/": {
-    "hash": "e5f6d41652a9",
+    "hash": "862434361955",
     "date": "2026-12-17"
   },
   "/departments/antenatal/": {
-    "hash": "59a9f3298174",
+    "hash": "a86e43b3cca0",
     "date": "2026-12-17"
   },
   "/departments/immunisation/": {
-    "hash": "aecb12ff4137",
+    "hash": "87e82d9678b8",
     "date": "2026-12-17"
   },
   "/departments/neonatal-icu/": {
-    "hash": "6dd612b2bf16",
+    "hash": "e0206bda343c",
     "date": "2026-12-17"
   },
   "/departments/paediatrics/": {
-    "hash": "363a97b18c2a",
+    "hash": "7ed1a932cda8",
     "date": "2026-12-17"
   },
   "/departments/surgery/": {
-    "hash": "01eb3e68f917",
+    "hash": "1de621bf753e",
     "date": "2026-12-17"
   },
   "/departments/obstetrics-gynaecology/": {
-    "hash": "f022ee4069eb",
+    "hash": "0990bcbaf8b3",
     "date": "2026-12-17"
   },
   "/departments/ent/": {
-    "hash": "ac25cc52f83d",
+    "hash": "cd67641e5cc2",
     "date": "2026-12-17"
   },
   "/departments/physician/": {
-    "hash": "00b4afd315ac",
+    "hash": "7cfffab61e7f",
     "date": "2026-12-17"
   },
   "/departments/dental/": {
-    "hash": "239681248d38",
+    "hash": "305a862ec540",
     "date": "2026-12-17"
   },
   "/departments/ophthalmology/": {
-    "hash": "869e74abc336",
+    "hash": "f3886833ab44",
     "date": "2026-12-17"
   },
   "/departments/orthopaedics/": {
-    "hash": "2c10bdf5e512",
+    "hash": "723d2dccd541",
     "date": "2026-12-17"
   },
   "/departments/laboratory/": {
-    "hash": "bac242472338",
+    "hash": "877b082a2e60",
     "date": "2026-12-17"
   },
   "/departments/imaging/": {
-    "hash": "eb121519b125",
+    "hash": "830647159d15",
     "date": "2026-12-17"
   },
   "/departments/ultrasound/": {
-    "hash": "c13da3667aaf",
+    "hash": "75e4acfd3a08",
     "date": "2026-12-17"
   },
   "/departments/x-ray/": {
-    "hash": "bc3b27633d63",
+    "hash": "7fbae17ccd83",
     "date": "2026-12-17"
   },
   "/departments/pharmacy/": {
-    "hash": "22dcee5d3527",
+    "hash": "7b5c4ec1d8f9",
     "date": "2026-12-17"
   },
   "/departments/ambulance/": {
-    "hash": "5c3ba4b2b4ab",
+    "hash": "efbd24e2eff5",
     "date": "2026-12-17"
   },
   "/doctors/": {
-    "hash": "490905d61de8",
+    "hash": "235296bff746",
     "date": "2026-12-17"
   },
   "/emergency/": {
-    "hash": "49542bbfaf01",
+    "hash": "9e0d155c5aea",
     "date": "2026-12-17"
   },
   "/appointments/": {
-    "hash": "e38a937d26f1",
+    "hash": "7feae17c24f4",
     "date": "2026-12-17"
   },
   "/patients/": {
-    "hash": "341607acbcdc",
+    "hash": "f4f57ceda758",
     "date": "2026-12-17"
   },
   "/patients/international/": {
-    "hash": "5879bc5651c5",
+    "hash": "f1b58c9212e6",
     "date": "2026-12-17"
   },
   "/packages/": {
-    "hash": "ba4f3be71c64",
+    "hash": "cf264c360f7b",
     "date": "2026-12-17"
   },
   "/health/": {
-    "hash": "f2885208f39b",
+    "hash": "fa4c5174c6f6",
     "date": "2026-12-17"
   },
   "/health/malaria/": {
-    "hash": "f0088d54f1cf",
+    "hash": "ae5f1184acf6",
     "date": "2026-12-17"
   },
   "/health/antenatal-care/": {
-    "hash": "b6cc9fc2bc4b",
+    "hash": "52ff6ad280a3",
     "date": "2026-12-17"
   },
   "/health/child-danger-signs/": {
-    "hash": "39628b84be24",
+    "hash": "6c0ce81ba140",
     "date": "2026-12-17"
   },
   "/health/high-blood-pressure/": {
-    "hash": "5d8236ebbbbd",
+    "hash": "e137ed8a2033",
     "date": "2026-12-17"
   },
   "/health/cholera-and-safe-water/": {
-    "hash": "c5266bf7f421",
+    "hash": "015c8a66c5a8",
     "date": "2026-12-17"
   },
   "/refer/": {
-    "hash": "fd4fcf444f72",
+    "hash": "52ce0cb16ed1",
     "date": "2026-12-17"
   },
   "/about/": {
-    "hash": "d6eaac943648",
+    "hash": "19f4b765e298",
     "date": "2026-12-17"
   },
   "/contact/": {
-    "hash": "36625e7eb232",
+    "hash": "ad3cd6fab47e",
     "date": "2026-12-17"
   },
   "/privacy/": {
-    "hash": "45d0d343c843",
+    "hash": "0d272cf829d9",
     "date": "2026-12-17"
   }
 }
