@@ -41,7 +41,23 @@ module.exports = {
   mapLink: 'https://maps.app.goo.gl/uGi15M5z2CbZEonu7',
   // What the embedded map searches for.
   mapQuery: 'Life Care Hospital, Arua' /* the hospital's own Google listing, as in mapLink; a street search lands on the airport */,
-  geo: null, // e.g. { lat: 3.0201, lng: 30.9110 } once the exact location is known
+  // The pin of the hospital's own Google Maps listing (opened from mapLink, 17 December 2026), and its plus code.
+  geo: { lat: 3.0057651, lng: 30.912013 },
+  plusCode: '2W46+8R Arua',
+  // The Maps listing's customer id, so search engines can match the site to the listing.
+  mapsCid: '15079650727263715722',
+  // Other names people search for, given to search engines in the structured data.
+  alternateName: ['Life Care Hospital Arua', 'Lifecare Hospital Arua', 'Life Care Hospital – Arua Ltd'],
+  foundingDate: '2003', // as Family Care Clinic
+  founders: ['Dr Odar Emmanuel', 'Okwii Proscovia Alice'],
+  // Where patients come from, as the homepage FAQ, the international page and the referral page say:
+  // the city, West Nile and the neighbouring countries. Used in the structured data.
+  areaServed: [
+    { type: 'City', name: 'Arua City' },
+    { type: 'AdministrativeArea', name: 'West Nile' },
+    { type: 'Country', name: 'South Sudan' },
+    { type: 'Country', name: 'Democratic Republic of the Congo' },
+  ],
 
   // Routine clinic hours come from the same schedule used by the patient guide.
   hours: [
@@ -81,10 +97,17 @@ module.exports = {
   payment: 'cash, MTN Mobile Money, Airtel Money and approved insurance or employer schemes',
   foreignCurrency: 'Payment is in Uganda shillings (UGX). Ask reception whether other currencies can be accepted.',
 
-  // True while the site still holds placeholder content (stock photographs, licences, unreviewed articles)
-  // for the internal preview. While it is true, every page tells search engines not to index the site.
-  // Replace the placeholders, then set this to false before launch.
-  sampleContent: true,
+  // Whether search engines may list the site. While false, every page carries noindex and robots.txt
+  // shuts crawlers out. Turned on 17 December 2026 so the hospital can be found on Google. A health
+  // article stays out of search until a clinician signs it off (reviewedBy in data/articles.js).
+  indexing: true,
+
+  // Ownership codes for search consoles, shown as meta tags on every page. Paste only the code from
+  // the content="..." part. Leave empty when the site is verified another way (for example by DNS).
+  verification: {
+    google: '', // Google Search Console, "HTML tag" method
+    bing: '', // Bing Webmaster Tools, "Meta tag" method
+  },
 
   // Insurers and schemes whose members can be treated on cover, confirmed by the hospital on
   // 29 October 2026. Shown on the homepage and the patient guide; hidden while empty. A logo saved as
@@ -165,7 +188,8 @@ module.exports = {
   },
 
   PENDING: [
-    'Placeholders for the internal preview: the stock photographs still on some pages (see assets/photos/CREDITS.md). Replace them and set sampleContent to false before launch',
+    'Stock photographs still on some pages (see assets/photos/CREDITS.md): replace them with the hospital’s own',
+    'search: the hospital’s Google Maps listing has no website and shows 0772 487859 as its phone; claim it and add the site and reception number (see docs/search.md)',
     'accreditations: the medical and allied health council registration numbers, whether the medical council licence is for a private hospital (shown as such), and the scope of the Atomic Energy Council licence',
     'two of the three staff portraits in the 2025 profile ("Our team") have no names, so they are not used yet (the third is Wandera David, the Hospital Administrator)',
     'phones.referral: no referral line was given, so it shows reception',

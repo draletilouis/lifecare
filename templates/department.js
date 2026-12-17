@@ -7,7 +7,10 @@ module.exports = function renderDepartment(d, { site, icon, escapeHtml: e, categ
   // offer a call instead of an appointment.
   const bookable = d.bookable !== false;
   const line = d.callLine === 'emergency' ? 'phones.emergency' : 'phones.main';
-  const title = `${d.name} | ${site.name}, Arua`;
+  // The title search engines show: worded as people search where data/departments.js gives one.
+  const title = d.searchTitle ? `${d.searchTitle} | ${site.name}` : `${d.name} | ${site.name}, Arua`;
+  // The description starts with the department and the town, so a search result says where it is.
+  const description = `${d.name} at ${site.name}, Arua. ${d.summary}`;
   const list = (items) =>
     `<ul class="check-list">\n${items.map((item) => `                <li>${icon('check')}<span>${e(item)}</span></li>`).join('\n')}\n              </ul>`;
 
@@ -79,8 +82,25 @@ ${d.photo.generated ? '            <figcaption>AI-generated illustration</figcap
     '@context': 'https://schema.org',
     '@type': 'MedicalWebPage',
     name: title,
-    description: d.summary,
-    about: { '@type': 'MedicalClinic', name: `${d.name}, ${site.name}`, parentOrganization: { '@id': `${site.url}/#hospital` } },
+    description,
+    url: `${site.url}/departments/${d.slug}/`,
+    inLanguage: 'en',
+    isPartOf: { '@id': `${site.url}/#website` },
+    about: {
+      '@type': 'MedicalClinic',
+      name: `${d.name}, ${site.name}`,
+      url: `${site.url}/departments/${d.slug}/`,
+      parentOrganization: { '@id': `${site.url}/#hospital` },
+      address: {
+        '@type': 'PostalAddress',
+        streetAddress: site.address.street,
+        addressLocality: site.address.city,
+        addressRegion: site.address.region,
+        addressCountry: 'UG',
+      },
+      ...(site.geo ? { geo: { '@type': 'GeoCoordinates', latitude: site.geo.lat, longitude: site.geo.lng } } : {}),
+      ...(d.services && d.services.length ? { availableService: d.services.map(([name]) => ({ '@type': 'MedicalProcedure', name })) } : {}),
+    },
     breadcrumb: {
       '@type': 'BreadcrumbList',
       itemListElement: [
@@ -99,12 +119,12 @@ ${d.photo.generated ? '            <figcaption>AI-generated illustration</figcap
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>${e(title)}</title>
-  <meta name="description" content="${e(d.summary)}" />
+  <meta name="description" content="${e(description)}" />
   <link rel="canonical" href="" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="${e(site.name)}" />
   <meta property="og:title" content="${e(title)}" />
-  <meta property="og:description" content="${e(d.summary)}" />
+  <meta property="og:description" content="${e(description)}" />
   <meta property="og:url" content="" />
   <meta property="og:image" content="" />
   <meta name="twitter:card" content="summary_large_image" />

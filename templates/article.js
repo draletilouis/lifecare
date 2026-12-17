@@ -60,7 +60,9 @@ ${[paragraphs, list].filter(Boolean).join('\n')}`;
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>${e(title)}</title>
-  <meta name="description" content="${e(a.summary)}" />
+  <meta name="description" content="${e(a.summary)}" />${a.reviewedBy ? '' : `
+  <!-- Kept out of search until a Life Care clinician has reviewed it (reviewedBy in data/articles.js). -->
+  <meta name="robots" content="noindex, follow" />`}
   <link rel="canonical" href="" />
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="${e(site.name)}" />

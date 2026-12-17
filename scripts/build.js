@@ -12,7 +12,9 @@
    5. Page addresses: canonical and sharing links are set from site.url and the page's path.
    6. Asset stamps: local CSS and JS links get ?v=<hash of the file>, so browsers can cache
       them and still fetch a changed file at once.
-   7. sitemap.xml, robots.txt and site.webmanifest are written from the page list.
+   7. Search: questions on a page become FAQPage data, and sitemap.xml (with the date each page
+      last changed, kept in scripts/page-dates.json), robots.txt and site.webmanifest are written
+      from the page list. See docs/search.md.
 
    npm run build    update every page
    npm run check    exit with an error if any page is out of date
@@ -115,7 +117,8 @@ const PAGES = [
   { file: 'patients/international/index.html', url: '/patients/international/', section: '/patients/' },
   { file: 'packages/index.html', url: '/packages/', section: '/patients/' },
   { file: 'health/index.html', url: '/health/', section: '/patients/' },
-  ...ARTICLES.map((a) => ({ file: `health/${a.slug}/index.html`, url: `/health/${a.slug}/`, section: '/patients/', render: (ctx) => renderArticlePage(a, ctx) })),
+  // An article is kept out of search (noindex, and left out of the sitemap) until a clinician signs it off.
+  ...ARTICLES.map((a) => ({ file: `health/${a.slug}/index.html`, url: `/health/${a.slug}/`, section: '/patients/', noindex: !a.reviewedBy, render: (ctx) => renderArticlePage(a, ctx) })),
   { file: 'refer/index.html', url: '/refer/', section: null },
   { file: 'about/index.html', url: '/about/', section: '/about/' },
   { file: 'contact/index.html', url: '/contact/', section: '/contact/' },
@@ -601,21 +604,30 @@ const BLOCKS = {
         ]
       : [],
 
-  // Keeps search engines out while the site holds sample content (site.sampleContent).
-  'robots-meta': () => (site.sampleContent ? ['<meta name="robots" content="noindex, nofollow" />'] : []),
+  // Keeps search engines out while site.indexing is false.
+  'robots-meta': () => (site.indexing ? [] : ['<meta name="robots" content="noindex, nofollow" />']),
 
+  // Ownership tags for Google Search Console and Bing Webmaster Tools, once their codes are in data/site.js.
+  'site-verification': () => [
+    site.verification.google && `<meta name="google-site-verification" content="${escapeHtml(site.verification.google)}" />`,
+    site.verification.bing && `<meta name="msvalidate.01" content="${escapeHtml(site.verification.bing)}" />`,
+  ].filter(Boolean),
+
+  // The hospital and the website, described for search engines (the homepage only). Other pages refer
+  // to the hospital by its @id.
   'hospital-schema': () => {
-    const schema = {
-      '@context': 'https://schema.org',
+    const hospital = {
       '@type': 'Hospital',
       '@id': `${site.url}/#hospital`,
       name: site.name,
+      alternateName: site.alternateName,
+      legalName: 'Life Care Hospital – Arua Ltd',
       slogan: site.tagline,
       description: site.description,
       url: `${site.url}/`,
       logo: `${site.url}/assets/brand/lifecare-logo-480.png`,
-      image: `${site.url}/assets/og-image.png`,
-      telephone: site.phones.main.replace(/\s/g, ''),
+      image: [`${site.url}/assets/photos/hospital-exterior-1600.jpg`, `${site.url}/assets/og-image.png`],
+      telephone: intlPhone(site.phones.main),
       email: site.email,
       address: {
         '@type': 'PostalAddress',
@@ -625,15 +637,55 @@ const BLOCKS = {
         addressCountry: 'UG',
       },
       ...(site.geo ? { geo: { '@type': 'GeoCoordinates', latitude: site.geo.lat, longitude: site.geo.lng } } : {}),
-      ...(site.hours.some((h) => h.allDay) ? { openingHours: 'Mo-Su 00:00-23:59' } : {}),
+      hasMap: site.mapsCid ? `https://www.google.com/maps?cid=${site.mapsCid}` : site.mapLink,
+      ...(site.hours.some((h) => h.allDay)
+        ? {
+            openingHoursSpecification: [{
+              '@type': 'OpeningHoursSpecification',
+              dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
+              opens: '00:00',
+              closes: '23:59',
+            }],
+          }
+        : {}),
+      contactPoint: [
+        { '@type': 'ContactPoint', contactType: 'emergency', telephone: intlPhone(site.phones.emergency), hoursAvailable: 'Mo-Su 00:00-23:59', areaServed: 'UG' },
+        { '@type': 'ContactPoint', contactType: 'reception', telephone: intlPhone(site.phones.main), email: site.email },
+        { '@type': 'ContactPoint', contactType: 'appointments (WhatsApp)', telephone: intlPhone(site.phones.whatsapp), url: FORMATS.wa(site.phones.whatsapp) },
+      ],
+      areaServed: site.areaServed.map((a) => ({ '@type': a.type, name: a.name })),
+      foundingDate: site.foundingDate,
+      founder: site.founders.map((name) => ({ '@type': 'Person', name })),
+      currenciesAccepted: 'UGX',
       isAcceptingNewPatients: true,
-      medicalSpecialty: ['Emergency', 'PrimaryCare', 'Obstetric', 'Midwifery', 'Gynecologic', 'Pediatric', 'Surgical', 'Dentistry', 'LaboratoryScience', 'Radiography', 'PharmacySpecialty'],
+      medicalSpecialty: ['Emergency', 'PrimaryCare', 'Obstetric', 'Midwifery', 'Gynecologic', 'Pediatric', 'Surgical', 'Musculoskeletal', 'Otolaryngologic', 'Dentistry', 'LaboratoryScience', 'Radiography', 'PharmacySpecialty'],
       department: DEPARTMENTS.map((d) => ({ '@type': 'MedicalClinic', name: d.name, url: `${site.url}${deptUrl(d)}` })),
-      sameAs: Object.values(site.social).filter(Boolean),
+      sameAs: [...(site.mapsCid ? [`https://www.google.com/maps?cid=${site.mapsCid}`] : []), ...Object.values(site.social).filter(Boolean)],
     };
-    return ['<script type="application/ld+json">', ...JSON.stringify(schema, null, 2).split('\n').map((l) => `  ${l}`), '</script>'];
+    const website = {
+      '@type': 'WebSite',
+      '@id': `${site.url}/#website`,
+      url: `${site.url}/`,
+      name: site.name,
+      alternateName: site.alternateName,
+      inLanguage: 'en',
+      publisher: { '@id': `${site.url}/#hospital` },
+    };
+    return jsonLd({ '@context': 'https://schema.org', '@graph': [hospital, website] });
   },
 };
+
+// A phone number in international form for structured data: 0201036498 becomes +256201036498.
+function intlPhone(value) {
+  const digits = value.replace(/[^\d+]/g, '');
+  if (digits.startsWith('+')) return digits;
+  if (digits.startsWith('256')) return `+${digits}`;
+  return `+256${digits.replace(/^0/, '')}`;
+}
+
+// A <script type="application/ld+json"> block, as lines. "</" is escaped so no text can close the script.
+const jsonLd = (data, attrs = '') =>
+  [`<script type="application/ld+json"${attrs}>`, ...JSON.stringify(data, null, 2).replace(/<\//g, '<\\/').split('\n').map((l) => `  ${l}`), '</script>'];
 
 function fillBlocks(text, file) {
   return text.replace(/([ \t]*)<!-- build:([\w-]+) -->[\s\S]*?<!-- \/build:\2 -->/g, (all, indent, name) => {
@@ -744,17 +796,99 @@ function stampAssets(text, file) {
 
 /* ---------------------------------------------------------------- site files */
 
-function sitemap() {
-  const urls = PAGES.filter((p) => p.url).map((p) => `  <url><loc>${site.url}${p.url}</loc></url>`);
-  return ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">', ...urls, '</urlset>', ''].join('\n');
+// When each page last changed, for <lastmod> in the sitemap. scripts/page-dates.json keeps a hash of
+// every page's content and the day (Uganda time) it was last seen to change. Cache-busting stamps are left
+// out of the hash, so a stylesheet change alone does not count as new content.
+const PAGE_DATES_FILE = 'scripts/page-dates.json';
+const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Africa/Kampala', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+function pageDates(sources) {
+  const { text } = read(PAGE_DATES_FILE);
+  const known = text ? JSON.parse(text) : {};
+  const dates = {};
+  for (const s of sources.filter((x) => x.page.url)) {
+    const hash = crypto.createHash('sha1').update(s.next.replace(/\?v=[\w-]+/g, '')).digest('hex').slice(0, 12);
+    const before = known[s.page.url];
+    dates[s.page.url] = before && before.hash === hash ? before : { hash, date: today };
+  }
+  return dates;
 }
 
-// While the site holds sample content, search engines are asked to stay out entirely.
+// The hospital's own photographs (the first table in assets/photos/CREDITS.md). Only these go into the
+// sitemap as images of a page: stock placeholders and AI illustrations do not show Life Care.
+function ownPhotos() {
+  const { text } = read('assets/photos/CREDITS.md');
+  if (!text) return new Set();
+  const section = text.split(/^## /m).find((part) => part.startsWith('The hospital\'s own photographs')) || '';
+  return new Set([...section.matchAll(/^\|\s*([a-z0-9-]+)\s*\|/gm)].map((m) => m[1]).filter((name) => name !== 'file'));
+}
+
+const decodeHtml = (value) =>
+  value.replace(/&nbsp;/g, ' ').replace(/&quot;/g, '"').replace(/&#39;/g, '\'').replace(/&lt;/g, '<').replace(/&gt;/g, '>')
+    .replace(/&#(\d+);/g, (all, n) => String.fromCodePoint(Number(n))).replace(/&amp;/g, '&');
+const plainText = (html) => decodeHtml(html.replace(/<[^>]+>/g, '')).replace(/\s+/g, ' ').trim();
+
+// The photographs on a page that show the hospital, with their descriptions.
+function pageImages(html, own) {
+  const images = new Map();
+  for (const [tag] of html.matchAll(/<img\b[^>]*>/g)) {
+    const src = (tag.match(/\ssrc="(\/assets\/photos\/([a-z0-9-]+?)(?:-\d+)?\.jpg)(?:\?[^"]*)?"/) || []);
+    const alt = (tag.match(/\salt="([^"]*)"/) || [])[1];
+    if (!src[1] || !alt || !own.has(src[2])) continue;
+    const large = src[1].replace(/-800\.jpg$/, '-1600.jpg');
+    const file = fs.existsSync(path.join(root, large.slice(1))) ? large : src[1];
+    if (!images.has(file)) images.set(file, decodeHtml(alt));
+  }
+  return [...images];
+}
+
+const xml = (value) => String(value).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+// Only pages search engines may list: not the 404 page, nor any page marked noindex.
+function sitemap(sources, dates) {
+  const own = ownPhotos();
+  const urls = sources.filter((s) => s.page.url && !s.page.noindex).map((s) => [
+    '  <url>',
+    `    <loc>${site.url}${s.page.url}</loc>`,
+    `    <lastmod>${dates[s.page.url].date}</lastmod>`,
+    ...pageImages(s.next, own).map(([file, caption]) =>
+      `    <image:image><image:loc>${site.url}${file}</image:loc><image:caption>${xml(caption)}</image:caption></image:image>`),
+    '  </url>',
+  ].join('\n'));
+  return [
+    '<?xml version="1.0" encoding="UTF-8"?>',
+    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">',
+    ...urls,
+    '</urlset>',
+    '',
+  ].join('\n');
+}
+
+// While site.indexing is false, search engines are asked to stay out entirely. The internal palette
+// page carries its own noindex, so it is left crawlable for search engines to read that.
 const robots = () =>
-  (site.sampleContent
-    ? ['User-agent: *', 'Disallow: /', '']
-    : ['User-agent: *', 'Allow: /', '', `Sitemap: ${site.url}/sitemap.xml`, '']
+  (site.indexing
+    ? ['User-agent: *', 'Allow: /', '', `Sitemap: ${site.url}/sitemap.xml`, '']
+    : ['User-agent: *', 'Disallow: /', '']
   ).join('\n');
+
+// Questions and answers on a page (the <details class="faq__item"> lists) as FAQPage data, placed just
+// before the shared head. Replaced on every build, so it always matches the visible answers.
+const FAQ_SCRIPT = /\n[ \t]*<script type="application\/ld\+json" data-faq>[\s\S]*?<\/script>/;
+function addFaqSchema(html, page) {
+  const out = html.replace(FAQ_SCRIPT, '');
+  if (!page.url || page.noindex) return out;
+  const items = [...out.matchAll(/<details class="faq__item">\s*<summary>([\s\S]*?)<\/summary>([\s\S]*?)<\/details>/g)]
+    .map(([, question, answer]) => ({ question: plainText(question), answer: plainText(answer) }))
+    .filter((item) => item.question && item.answer);
+  if (!items.length) return out;
+  const schema = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: items.map((item) => ({ '@type': 'Question', name: item.question, acceptedAnswer: { '@type': 'Answer', text: item.answer } })),
+  };
+  const lines = jsonLd(schema, ' data-faq').map((l) => `  ${l}`).join('\n');
+  return out.replace(/\n([ \t]*)<!-- shell:head -->/, (all) => `\n${lines}${all}`);
+}
 
 // A contact card patients can save to their phone ("Save our numbers").
 const vcard = () => {
@@ -842,11 +976,21 @@ function build() {
     const outside = SHELL.reduce((rest, name) => rest.replace(shellPattern(name), ''), s.next);
     if (/<meta\s+name="theme-color"/i.test(outside)) throw new BuildError(`${s.page.file}: remove its own theme-color tag; the shell sets it.`);
     if (s.page.url && !/<link rel="canonical"/.test(outside)) throw new BuildError(`${s.page.file}: add <link rel="canonical" href="" /> to its head.`);
-    s.next = stampAssets(setAddresses(s.next, s.page), s.page.file);
+    if (s.page.noindex && !/<meta name="robots" content="noindex/.test(outside)) {
+      throw new BuildError(`${s.page.file}: the page is kept out of search, so its head needs <meta name="robots" content="noindex, follow" />.`);
+    }
+    s.next = addFaqSchema(stampAssets(setAddresses(s.next, s.page), s.page.file), s.page);
     outputs.push({ file: s.page.file, before: s.text, after: s.next, eol: s.eol });
   }
 
-  for (const [file, content] of [['sitemap.xml', sitemap()], ['robots.txt', robots()], ['site.webmanifest', manifest()], ['assets/lifecare-hospital.vcf', vcard()]]) {
+  const dates = pageDates(sources);
+  for (const [file, content] of [
+    ['sitemap.xml', sitemap(sources, dates)],
+    [PAGE_DATES_FILE, `${JSON.stringify(dates, null, 2)}\n`],
+    ['robots.txt', robots()],
+    ['site.webmanifest', manifest()],
+    ['assets/lifecare-hospital.vcf', vcard()],
+  ]) {
     const { text, eol } = read(file);
     // Contact cards use CRLF line endings, as the vCard standard requires.
     outputs.push({ file, before: text, after: content, eol: file.endsWith('.vcf') ? '\r\n' : eol });

@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Life Care Hospital, Arua | Emergency, maternity and family health care</title>
-  <meta name="description" content="Life Care Hospital is a private hospital in Arua City, Uganda: 24-hour emergency and maternity care, children’s and surgical services, laboratory, ultrasound, X-ray and pharmacy under one roof." />
+  <title>Life Care Hospital, Arua | Private hospital open 24 hours</title>
+  <meta name="description" content="Private hospital in Nsambia, Arua City, open 24 hours: emergency and maternity care, children’s and surgical services, laboratory, ultrasound, X-ray and pharmacy." />
   <link rel="canonical" href="https://lifecarehospital.co.ug/" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Life Care Hospital" />
-  <meta property="og:title" content="Life Care Hospital, Arua | We care for your Life" />
+  <meta property="og:title" content="Life Care Hospital, Arua | Private hospital open 24 hours" />
   <meta property="og:description" content="Emergency, maternity, children’s, surgical and outpatient care in Arua City, with laboratory, imaging and pharmacy on site." />
   <meta property="og:url" content="https://lifecarehospital.co.ug/" />
   <meta property="og:image" content="https://lifecarehospital.co.ug/assets/og-image.png" />
@@ -18,156 +18,319 @@
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "Hospital",
-        "@id": "https://lifecarehospital.co.ug/#hospital",
-        "name": "Life Care Hospital",
-        "slogan": "We care for your Life",
-        "description": "Life Care Hospital is a private hospital in Arua City, Uganda, offering emergency, maternity, children’s, surgical and outpatient care with laboratory, imaging and pharmacy on site.",
-        "url": "https://lifecarehospital.co.ug/",
-        "logo": "https://lifecarehospital.co.ug/assets/brand/lifecare-logo-480.png",
-        "image": "https://lifecarehospital.co.ug/assets/og-image.png",
-        "telephone": "0201036498",
-        "email": "fcc.arua@gmail.com",
-        "address": {
-          "@type": "PostalAddress",
-          "streetAddress": "Plot 2, Abram Riji Road, Congoloya Cell, Nsambia, Central Division",
-          "addressLocality": "Arua City",
-          "addressRegion": "West Nile",
-          "addressCountry": "UG"
-        },
-        "openingHours": "Mo-Su 00:00-23:59",
-        "isAcceptingNewPatients": true,
-        "medicalSpecialty": [
-          "Emergency",
-          "PrimaryCare",
-          "Obstetric",
-          "Midwifery",
-          "Gynecologic",
-          "Pediatric",
-          "Surgical",
-          "Dentistry",
-          "LaboratoryScience",
-          "Radiography",
-          "PharmacySpecialty"
-        ],
-        "department": [
+        "@graph": [
           {
-            "@type": "MedicalClinic",
-            "name": "Accident & Emergency",
-            "url": "https://lifecarehospital.co.ug/emergency/"
+            "@type": "Hospital",
+            "@id": "https://lifecarehospital.co.ug/#hospital",
+            "name": "Life Care Hospital",
+            "alternateName": [
+              "Life Care Hospital Arua",
+              "Lifecare Hospital Arua",
+              "Life Care Hospital – Arua Ltd"
+            ],
+            "legalName": "Life Care Hospital – Arua Ltd",
+            "slogan": "We care for your Life",
+            "description": "Life Care Hospital is a private hospital in Arua City, Uganda, offering emergency, maternity, children’s, surgical and outpatient care with laboratory, imaging and pharmacy on site.",
+            "url": "https://lifecarehospital.co.ug/",
+            "logo": "https://lifecarehospital.co.ug/assets/brand/lifecare-logo-480.png",
+            "image": [
+              "https://lifecarehospital.co.ug/assets/photos/hospital-exterior-1600.jpg",
+              "https://lifecarehospital.co.ug/assets/og-image.png"
+            ],
+            "telephone": "+256201036498",
+            "email": "fcc.arua@gmail.com",
+            "address": {
+              "@type": "PostalAddress",
+              "streetAddress": "Plot 2, Abram Riji Road, Congoloya Cell, Nsambia, Central Division",
+              "addressLocality": "Arua City",
+              "addressRegion": "West Nile",
+              "addressCountry": "UG"
+            },
+            "geo": {
+              "@type": "GeoCoordinates",
+              "latitude": 3.0057651,
+              "longitude": 30.912013
+            },
+            "hasMap": "https://www.google.com/maps?cid=15079650727263715722",
+            "openingHoursSpecification": [
+              {
+                "@type": "OpeningHoursSpecification",
+                "dayOfWeek": [
+                  "Monday",
+                  "Tuesday",
+                  "Wednesday",
+                  "Thursday",
+                  "Friday",
+                  "Saturday",
+                  "Sunday"
+                ],
+                "opens": "00:00",
+                "closes": "23:59"
+              }
+            ],
+            "contactPoint": [
+              {
+                "@type": "ContactPoint",
+                "contactType": "emergency",
+                "telephone": "+256201036498",
+                "hoursAvailable": "Mo-Su 00:00-23:59",
+                "areaServed": "UG"
+              },
+              {
+                "@type": "ContactPoint",
+                "contactType": "reception",
+                "telephone": "+256201036498",
+                "email": "fcc.arua@gmail.com"
+              },
+              {
+                "@type": "ContactPoint",
+                "contactType": "appointments (WhatsApp)",
+                "telephone": "+256772487859",
+                "url": "https://wa.me/256772487859"
+              }
+            ],
+            "areaServed": [
+              {
+                "@type": "City",
+                "name": "Arua City"
+              },
+              {
+                "@type": "AdministrativeArea",
+                "name": "West Nile"
+              },
+              {
+                "@type": "Country",
+                "name": "South Sudan"
+              },
+              {
+                "@type": "Country",
+                "name": "Democratic Republic of the Congo"
+              }
+            ],
+            "foundingDate": "2003",
+            "founder": [
+              {
+                "@type": "Person",
+                "name": "Dr Odar Emmanuel"
+              },
+              {
+                "@type": "Person",
+                "name": "Okwii Proscovia Alice"
+              }
+            ],
+            "currenciesAccepted": "UGX",
+            "isAcceptingNewPatients": true,
+            "medicalSpecialty": [
+              "Emergency",
+              "PrimaryCare",
+              "Obstetric",
+              "Midwifery",
+              "Gynecologic",
+              "Pediatric",
+              "Surgical",
+              "Musculoskeletal",
+              "Otolaryngologic",
+              "Dentistry",
+              "LaboratoryScience",
+              "Radiography",
+              "PharmacySpecialty"
+            ],
+            "department": [
+              {
+                "@type": "MedicalClinic",
+                "name": "Accident & Emergency",
+                "url": "https://lifecarehospital.co.ug/emergency/"
+              },
+              {
+                "@type": "MedicalClinic",
+                "name": "Outpatient Clinic",
+                "url": "https://lifecarehospital.co.ug/departments/outpatient/"
+              },
+              {
+                "@type": "MedicalClinic",
+                "name": "Inpatient Wards",
+                "url": "https://lifecarehospital.co.ug/departments/inpatient/"
+              },
+              {
+                "@type": "MedicalClinic",
+                "name": "Maternity",
+                "url": "https://lifecarehospital.co.ug/departments/maternity/"
+              },
+              {
+                "@type": "MedicalClinic",
+                "name": "Antenatal Care",
+                "url": "https://lifecarehospital.co.ug/departments/antenatal/"
+              },
+              {
+                "@type": "MedicalClinic",
+                "name": "Immunisation",
+                "url": "https://lifecarehospital.co.ug/departments/immunisation/"
+              },
+              {
+                "@type": "MedicalClinic",
+                "name": "Neonatal ICU",
+                "url": "https://lifecarehospital.co.ug/departments/neonatal-icu/"
+              },
+              {
+                "@type": "MedicalClinic",
+                "name": "Paediatrics",
+                "url": "https://lifecarehospital.co.ug/departments/paediatrics/"
+              },
+              {
+                "@type": "MedicalClinic",
+                "name": "General Surgery",
+                "url": "https://lifecarehospital.co.ug/departments/surgery/"
+              },
+              {
+                "@type": "MedicalClinic",
+                "name": "Obstetrics & Gynaecology",
+                "url": "https://lifecarehospital.co.ug/departments/obstetrics-gynaecology/"
+              },
+              {
+                "@type": "MedicalClinic",
+                "name": "ENT (Ear, Nose & Throat)",
+                "url": "https://lifecarehospital.co.ug/departments/ent/"
+              },
+              {
+                "@type": "MedicalClinic",
+                "name": "Physician enquiries",
+                "url": "https://lifecarehospital.co.ug/departments/physician/"
+              },
+              {
+                "@type": "MedicalClinic",
+                "name": "Dental Services",
+                "url": "https://lifecarehospital.co.ug/departments/dental/"
+              },
+              {
+                "@type": "MedicalClinic",
+                "name": "Ophthalmology (Eye Care)",
+                "url": "https://lifecarehospital.co.ug/departments/ophthalmology/"
+              },
+              {
+                "@type": "MedicalClinic",
+                "name": "Orthopaedics",
+                "url": "https://lifecarehospital.co.ug/departments/orthopaedics/"
+              },
+              {
+                "@type": "MedicalClinic",
+                "name": "Laboratory",
+                "url": "https://lifecarehospital.co.ug/departments/laboratory/"
+              },
+              {
+                "@type": "MedicalClinic",
+                "name": "Radiology",
+                "url": "https://lifecarehospital.co.ug/departments/imaging/"
+              },
+              {
+                "@type": "MedicalClinic",
+                "name": "Ultrasound",
+                "url": "https://lifecarehospital.co.ug/departments/ultrasound/"
+              },
+              {
+                "@type": "MedicalClinic",
+                "name": "X-ray",
+                "url": "https://lifecarehospital.co.ug/departments/x-ray/"
+              },
+              {
+                "@type": "MedicalClinic",
+                "name": "Pharmacy",
+                "url": "https://lifecarehospital.co.ug/departments/pharmacy/"
+              },
+              {
+                "@type": "MedicalClinic",
+                "name": "Ambulance Services",
+                "url": "https://lifecarehospital.co.ug/departments/ambulance/"
+              }
+            ],
+            "sameAs": [
+              "https://www.google.com/maps?cid=15079650727263715722"
+            ]
           },
           {
-            "@type": "MedicalClinic",
-            "name": "Outpatient Clinic",
-            "url": "https://lifecarehospital.co.ug/departments/outpatient/"
-          },
-          {
-            "@type": "MedicalClinic",
-            "name": "Inpatient Wards",
-            "url": "https://lifecarehospital.co.ug/departments/inpatient/"
-          },
-          {
-            "@type": "MedicalClinic",
-            "name": "Maternity",
-            "url": "https://lifecarehospital.co.ug/departments/maternity/"
-          },
-          {
-            "@type": "MedicalClinic",
-            "name": "Antenatal Care",
-            "url": "https://lifecarehospital.co.ug/departments/antenatal/"
-          },
-          {
-            "@type": "MedicalClinic",
-            "name": "Immunisation",
-            "url": "https://lifecarehospital.co.ug/departments/immunisation/"
-          },
-          {
-            "@type": "MedicalClinic",
-            "name": "Neonatal ICU",
-            "url": "https://lifecarehospital.co.ug/departments/neonatal-icu/"
-          },
-          {
-            "@type": "MedicalClinic",
-            "name": "Paediatrics",
-            "url": "https://lifecarehospital.co.ug/departments/paediatrics/"
-          },
-          {
-            "@type": "MedicalClinic",
-            "name": "General Surgery",
-            "url": "https://lifecarehospital.co.ug/departments/surgery/"
-          },
-          {
-            "@type": "MedicalClinic",
-            "name": "Obstetrics & Gynaecology",
-            "url": "https://lifecarehospital.co.ug/departments/obstetrics-gynaecology/"
-          },
-          {
-            "@type": "MedicalClinic",
-            "name": "ENT (Ear, Nose & Throat)",
-            "url": "https://lifecarehospital.co.ug/departments/ent/"
-          },
-          {
-            "@type": "MedicalClinic",
-            "name": "Physician enquiries",
-            "url": "https://lifecarehospital.co.ug/departments/physician/"
-          },
-          {
-            "@type": "MedicalClinic",
-            "name": "Dental Services",
-            "url": "https://lifecarehospital.co.ug/departments/dental/"
-          },
-          {
-            "@type": "MedicalClinic",
-            "name": "Ophthalmology (Eye Care)",
-            "url": "https://lifecarehospital.co.ug/departments/ophthalmology/"
-          },
-          {
-            "@type": "MedicalClinic",
-            "name": "Orthopaedics",
-            "url": "https://lifecarehospital.co.ug/departments/orthopaedics/"
-          },
-          {
-            "@type": "MedicalClinic",
-            "name": "Laboratory",
-            "url": "https://lifecarehospital.co.ug/departments/laboratory/"
-          },
-          {
-            "@type": "MedicalClinic",
-            "name": "Radiology",
-            "url": "https://lifecarehospital.co.ug/departments/imaging/"
-          },
-          {
-            "@type": "MedicalClinic",
-            "name": "Ultrasound",
-            "url": "https://lifecarehospital.co.ug/departments/ultrasound/"
-          },
-          {
-            "@type": "MedicalClinic",
-            "name": "X-ray",
-            "url": "https://lifecarehospital.co.ug/departments/x-ray/"
-          },
-          {
-            "@type": "MedicalClinic",
-            "name": "Pharmacy",
-            "url": "https://lifecarehospital.co.ug/departments/pharmacy/"
-          },
-          {
-            "@type": "MedicalClinic",
-            "name": "Ambulance Services",
-            "url": "https://lifecarehospital.co.ug/departments/ambulance/"
+            "@type": "WebSite",
+            "@id": "https://lifecarehospital.co.ug/#website",
+            "url": "https://lifecarehospital.co.ug/",
+            "name": "Life Care Hospital",
+            "alternateName": [
+              "Life Care Hospital Arua",
+              "Lifecare Hospital Arua",
+              "Life Care Hospital – Arua Ltd"
+            ],
+            "inLanguage": "en",
+            "publisher": {
+              "@id": "https://lifecarehospital.co.ug/#hospital"
+            }
           }
-        ],
-        "sameAs": []
+        ]
       }
     </script>
   <!-- /build:hospital-schema -->
   <link rel="preload" as="image" href="/assets/photos/hospital-exterior-1600.jpg" imagesrcset="/assets/photos/hospital-exterior-800.jpg 800w, /assets/photos/hospital-exterior-1600.jpg 1600w" imagesizes="(max-width: 1024px) 100vw, 54vw" />
+  <script type="application/ld+json" data-faq>
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Do I need an appointment?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. The outpatient clinic and Accident & Emergency are open 24 hours, so you can walk in at any time. For a specialist, come on the clinic day or request an appointment."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Are you open at night, at weekends and on public holidays?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Emergency and outpatient care are open 24 hours a day. For routine visits, check the clinic days and times before travelling."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do you accept insurance?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "We accept approved insurance and employer medical schemes. Bring your card or letter; our billing team will confirm your cover before treatment. You can also call reception to ask whether your scheme is accepted."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I have a test or a scan without seeing a doctor?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Tests and scans are done on a request form from a clinician. If you have a form from another clinic, bring it. If not, a clinician in our outpatient clinic can see you first and request what you need."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do you see patients from outside Arua?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. We welcome patients from across West Nile and from neighbouring countries. Bring any previous medical records, your medicines and your identification."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which languages do your staff speak?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Our team speaks English, Lugbara and Swahili. If you need help in another language, tell reception and we will do our best to find someone to help."
+          }
+        }
+      ]
+    }
+  </script>
   <!-- shell:head -->
   <script>document.documentElement.classList.replace('no-js', 'js');</script>
   <meta name="theme-color" content="#0d2847" />
   <!-- build:robots-meta -->
-    <meta name="robots" content="noindex, nofollow" />
+
   <!-- /build:robots-meta -->
+  <!-- build:site-verification -->
+
+  <!-- /build:site-verification -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Parkinsans:wght@500;600;700;800&family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet" />
@@ -414,7 +577,7 @@
     <section class="hero" aria-labelledby="hero-title">
       <img class="hero__bg" src="/assets/photos/hospital-exterior-1600.jpg" srcset="/assets/photos/hospital-exterior-800.jpg 800w, /assets/photos/hospital-exterior-1600.jpg 1600w" sizes="100vw" alt="The Life Care Hospital building in Nsambia, with the hospital ambulance parked outside." width="1600" height="1177" fetchpriority="high" />
       <div class="container hero__inner">
-        <h1 id="hero-title">We care for your life</h1>
+        <h1 id="hero-title"><span class="sr-only">Life Care Hospital, Arua: </span>We care for your life</h1>
         <p class="lead">Emergency and maternity care day and night, specialist clinics, surgery, a laboratory, scans and a pharmacy, at Life Care Hospital in Arua.</p>
         <div class="hero__actions">
           <a href="/appointments/" class="btn btn--primary btn--lg">Book an appointment</a>
@@ -661,6 +824,7 @@
         <div class="section__head section__head--split">
           <div>
             <h2 id="find-title">How to find us</h2>
+            <p>We are in Nsambia, in the Central Division of Arua City, and see patients from across West Nile and from South Sudan and DR Congo.</p>
           </div>
         </div>
         <div class="visit">

@@ -3,6 +3,32 @@
 
 module.exports = function renderDoctors(doctors, { site, icon, escapeHtml: e, departments, doctorId, portrait }) {
   const title = `Find a doctor | ${site.name}, Arua`;
+
+  // The people listed, for search engines: name, role and the hospital they work at.
+  const listed = doctors.filter((doc) => doc.group !== 'leadership');
+  const schema = {
+    '@context': 'https://schema.org',
+    '@type': 'MedicalWebPage',
+    name: title,
+    url: `${site.url}/doctors/`,
+    isPartOf: { '@id': `${site.url}/#website` },
+    about: { '@id': `${site.url}/#hospital` },
+    mainEntity: {
+      '@type': 'ItemList',
+      itemListElement: listed.map((doc, i) => ({
+        '@type': 'ListItem',
+        position: i + 1,
+        item: {
+          '@type': 'Person',
+          name: doc.name,
+          jobTitle: doc.leadership ? doc.leadership.split(',')[0] : doc.role,
+          url: `${site.url}/doctors/#${doctorId(doc)}`,
+          worksFor: { '@id': `${site.url}/#hospital` },
+          ...(doc.qualifications ? { hasCredential: doc.qualifications } : {}),
+        },
+      })),
+    },
+  };
   const deptOf = (slug) => departments.find((d) => d.slug === slug);
   const card = (doc, lead) => {
     const dept = deptOf(doc.department);
@@ -59,7 +85,7 @@ ${x.docs.map((doc) => card(doc, x.g.lead)).join('\n')}
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>${e(title)}</title>
-  <meta name="description" content="Doctors and clinicians at ${e(site.name)}, Arua: their specialties, qualifications, languages and clinic days." />
+  <meta name="description" content="Doctors, specialists and department in-charges at ${e(site.name)} in Arua City: who they are, their departments, and how to request an appointment." />
   <link rel="canonical" href="" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="${e(site.name)}" />
@@ -68,6 +94,9 @@ ${x.docs.map((doc) => card(doc, x.g.lead)).join('\n')}
   <meta property="og:image" content="" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:image" content="" />
+  <script type="application/ld+json">
+${JSON.stringify(schema, null, 2).replace(/^/gm, '    ')}
+  </script>
   <!-- shell:head -->
   <!-- /shell:head -->
 </head>

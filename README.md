@@ -51,7 +51,7 @@ scripts/build.js           The build (see the comment at its top)
 css/site.css               All styles
 js/modules/                nav.js, ui.js, directory.js, request-form.js, checklist.js
 assets/                    Logo (assets/brand), favicons, sharing image, photos, contact card (generated)
-docs/                      Research notes behind the design
+docs/                      Research notes behind the design, and search.md: how the site is set up for Google
 ```
 
 ## Design
