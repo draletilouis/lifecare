@@ -189,7 +189,6 @@ module.exports = {
 
   PENDING: [
     'Stock photographs still on some pages (see assets/photos/CREDITS.md): replace them with the hospital’s own',
-    'search: the hospital’s Google Maps listing has no website and shows 0772 487859 as its phone; claim it and add the site and reception number (see docs/search.md)',
     'accreditations: the medical and allied health council registration numbers, whether the medical council licence is for a private hospital (shown as such), and the scope of the Atomic Energy Council licence',
     'two of the three staff portraits in the 2025 profile ("Our team") have no names, so they are not used yet (the third is Wandera David, the Hospital Administrator)',
     'phones.referral: no referral line was given, so it shows reception',
